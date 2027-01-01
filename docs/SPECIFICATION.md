@@ -735,6 +735,14 @@ the old place's weather until the next scheduled refresh.
 
 **MUST** run one refresh at a time, so that an older one cannot put its weather over a newer one's.
 
+## 8.6 Returning to the home screen icon's screen
+
+Extends 7.1. 1 January 2027. The screen chose what to show only when first
+opened, so after adding a widget by hand, tapping the icon again could still
+offer to add one.
+
+**MUST** look again each time the screen comes back into view, and open the new widget's settings when one has been added since, by hand or from the button.
+
 # Appendix A: Unverified values and claims
 
 | Claim | Settled by |

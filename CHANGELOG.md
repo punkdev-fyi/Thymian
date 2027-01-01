@@ -15,6 +15,8 @@ tag also names the gates cleared at that commit.
 - Saving settings or touching the weather while another refresh is waiting or
   running now refreshes again afterwards. Before, the new request was dropped,
   so a newly chosen place could show the old place's weather.
+- Tapping the Thymian icon after adding a widget by hand now opens its
+  settings. Before, it could stay on the screen offering to add one.
 - With the temperature hidden, TalkBack now reads the place, the weather
   condition and whether the weather is out of date. Before, it read only the
   place.
