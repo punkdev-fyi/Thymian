@@ -75,6 +75,7 @@ a gate was cleared. Rows recording observations by the agent say so.
 | 2027-01-01 | Pixel 10 Pro | The same build | On device tests, 102 | Agent, instrumentation runner | 93 pass; 9 skipped, because they need a phone with no Thymian widget of its own. An earlier run failed one test because its screen never came to the front; it passed unchanged with the phone awake |
 | 2027-01-01 | Emulator API 34 | Unreleased 1.0.5 debug | On device tests, 102 | Agent, instrumentation runner | All pass |
 | 2027-01-01 | Pixel 10 Pro | The same build, installed over 1.0.4 debug | On device tests, 102 | Agent, instrumentation runner | 93 pass; 9 skipped, because they need a phone with no Thymian widget of its own |
+| 2027-01-01 | None, checked from the release page | Release 1.0.5 | Digest GitHub gives for the published APK compared with the signed APK it was published from, and that APK checked | Agent | Digests match; signed with the 1.0.0 certificate (v2); versionCode 6, minimum API 34, target 37 |
 
 Correction, 22 November 2026: during the CWE2 check the owner reported that no
 Thymian widget had been on the Pixel's home screen, and placed one then. The

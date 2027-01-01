@@ -9,6 +9,10 @@ tag also names the gates cleared at that commit.
 
 ## [1.0.5] - 2027-01-01
 
+Tagged `v1.0.5` at commit 963dfdf. Release APK `thymian-1.0.5.apk`, SHA-256
+7de044291262627982037a2c663ba4809e79800ad0404b7daaa00f4d86c85d92, signed with
+the same certificate as 1.0.0.
+
 Supported: Android 14 (API 34) and later. Built against API 37. It installs
 over 1.0.4.
 
