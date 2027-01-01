@@ -20,13 +20,15 @@ follows CWD3, and the decision record is completed.
 Revision of 1 January 2027, adding Part 7: the behaviour, screens, limits and
 rules settled or changed from 22 November 2026 up to release 1.0.4. Each line
 that Part 7 replaces carries a dated note where it stands. Part 8, of the same
-date, holds the changes made after release 1.0.4.
+date, holds the changes made after release 1.0.4, and the move to datum version
+3.1 (8.17).
 
 ## Governing standard
 
-This specification applies ENGINEERING_DATUM.md **version 2, dated 20 September
-2026**, at /Users/wash/Documents/Repo/ENGINEERING_DATUM.md, as its governing
-engineering standard.
+This specification applies ENGINEERING_DATUM.md **version 3.1, dated 1 January
+2027**, at /Users/wash/Documents/Repo/ENGINEERING_DATUM.md, as its governing
+engineering standard. (Until 1 January 2027 it applied version 2, dated 20
+September 2026; see 8.17.)
 
 It applies **no Part 4 modules**: Kotlin is memory safe, so module A does not
 apply, and the repository holds one product, so module B does not apply.
@@ -42,6 +44,8 @@ Beyond the datum, its subject requires what Parts 0 to 8 below state.
 ## How to read this document
 
 Read it top to bottom once, then work the stages in order: Plan, Execute, Verify.
+
+(The datum defines these tags, 8.17.)
 
 | Tag | Meaning |
 |---|---|
@@ -200,9 +204,9 @@ Appendix B describes the reference in more detail.
 | Primary (the user) | Xiaomi 11T Pro | HyperOS 1.0.27.0.UKDEUXM, Android 14 (API 34) |
 | Development and testing | Google Pixel 10 Pro | Stock Android, version confirmed during CWP1 |
 
-**MUST** set minSdk to 34 (CWD2).
+**MUST** set minSdk to 34 (CWD2). (Why it is named here: 8.18.)
 
-**MUST** set targetSdk to the newest stable API level supported by the current stable Android Gradle Plugin, confirmed in CWP1.
+**MUST** set targetSdk to the newest stable API level supported by the current stable Android Gradle Plugin, confirmed in CWP1. (Withdrawn on 1 January 2027 by 8.18.)
 
 **MUST** work correctly on both devices. (How this is shown on the Xiaomi: 8.16.)
 
@@ -221,7 +225,7 @@ Four layers, with dependencies pointing inwards only:
 3. **Adapters.** Implementations of the ports: Open-Meteo weather, device location, fixed location, platform Geocoder place names, settings persistence.
 4. **Presentation.** The widget provider, one renderer, the settings screen, and the refresh scheduler.
 
-**GUIDANCE:** put the domain in its own pure Kotlin JVM Gradle module, so its tests run on the JVM in seconds without an emulator or Robolectric.
+**GUIDANCE:** put the domain in its own pure Kotlin JVM Gradle module, so its tests run on the JVM in seconds without an emulator or Robolectric. (Withdrawn on 1 January 2027 by 8.18.)
 
 ## 2.2 DRY and SOLID rules
 
@@ -245,13 +249,13 @@ These are the rules this project will be reviewed against hardest.
 
 ## 2.3 Technology
 
-**MUST** use Kotlin.
+**MUST** use Kotlin. (Withdrawn on 1 January 2027 by 8.18.)
 
-**MUST** build the widget with RemoteViews and XML layouts.
+**MUST** build the widget with RemoteViews and XML layouts. (Why they are named here: 8.18.)
 
-**GUIDANCE:** do not use Jetpack Glance. The clock relies on the platform's self-updating TextClock view, which RemoteViews supports directly. Confirm during Plan whether Glance has an equivalent before ruling it out finally.
+**GUIDANCE:** do not use Jetpack Glance. The clock relies on the platform's self-updating TextClock view, which RemoteViews supports directly. Confirm during Plan whether Glance has an equivalent before ruling it out finally. (Withdrawn on 1 January 2027 by 8.18.)
 
-**GUIDANCE:** use WorkManager for the periodic weather refresh.
+**GUIDANCE:** use WorkManager for the periodic weather refresh. (Withdrawn on 1 January 2027 by 8.18.)
 
 **GUIDANCE:** keep dependencies minimal. Every dependency needs an entry in DEPENDENCIES.md justifying why the platform alone is not enough.
 
@@ -420,7 +424,7 @@ Run the full checklist on the Xiaomi 11T Pro. (Replaced by 8.16: run it on the e
 | ID | Decision | Answer | Applied in |
 |---|---|---|---|
 | CWD1 | Name, application ID, repository | Thymian; fyi.punkdev.thymian; https://github.com/TheScottBot/Thymian (now https://github.com/punkdev-fyi/Thymian, 1 January 2027) | Header, CWE1 |
-| CWD2 | minSdk and targetSdk | minSdk 34; targetSdk newest stable supported by current AGP | 1.5, 2.4, CWE1 |
+| CWD2 | minSdk and targetSdk | minSdk 34; targetSdk newest stable supported by current AGP (the targetSdk half withdrawn by 8.18) | 1.5, 2.4, CWE1 |
 | CWD3 | Font rendering approach | System `sans-serif-light` in the shared style; JetBrains Mono a later field experiment | 1.3, CWE2 |
 | CWD4 | Weather icon set | Meteocons (MIT) | 1.3, 2.5, CWE5 |
 | CWD5 | Background location | Request Allow all the time, with the fallback chain if refused | 1.3, CWE5 |
@@ -435,10 +439,11 @@ Run the full checklist on the Xiaomi 11T Pro. (Replaced by 8.16: run it on the e
 | CWD14 to CWD32 | Plan stage decisions | Recorded with their reasoning in `docs/evaluation/ACTUAL_CONTRACT_EVALUATION.md` section 10 | Throughout |
 | CWD33 | App and widget icon | The Thyme app icon, redrawn as an Android vector drawable | 1.3, CWE7 |
 | CWD34 to CWD40 | Decisions made while building | Recorded with their reasoning in `docs/evaluation/ACTUAL_CONTRACT_EVALUATION.md` sections 13 to 19 | 7.5, 7.8, 7.9, 7.12 |
+| CWD41 to CWD43 | Decisions made moving to datum version 3.1 | Recorded with their reasoning in `docs/evaluation/ACTUAL_CONTRACT_EVALUATION.md` section 23 | 8.17, 8.18 |
 
 ### Additions confirmed by the author
 
-These came from the spec writer and the author has approved them: the stale indicator, the diagnostics section, the HyperOS guidance screen, and per-widget settings. The em dash build check and the separate domain module also originate with the spec writer; the first enforces an author rule, the second remains GUIDANCE.
+These came from the spec writer and the author has approved them: the stale indicator, the diagnostics section, the HyperOS guidance screen, and per-widget settings. The em dash build check and the separate domain module also originate with the spec writer; the first enforces an author rule, the second remains GUIDANCE. (The separate module was withdrawn on 1 January 2027 by 8.18.)
 
 # Part 7: Additions and changes up to release 1.0.4
 
@@ -663,7 +668,7 @@ Replaces never published in 1.1. The signing rules in 2.6 stand.
 
 ## 7.13 Checks
 
-Extends 2.6.
+Extends 2.6. (Since 1 January 2027 the datum holds these rules, 8.17.)
 
 **MUST** run the same checks, from the same script, before a commit, before a push and in the workflow.
 
@@ -840,6 +845,50 @@ Xiaomi cannot be tested before a release.
 **MUST** treat the Xiaomi as the phone Thymian is for. A fault reported from it is a fault in Thymian, whatever the other devices show.
 
 **MUST** record what real use on it shows in `docs/FIELD_NOTES.md`, and **MUST NOT** state that something works on it without a report from it.
+
+## 8.17 Datum version 3.1
+
+Replaces the datum version named in the governing standard section. 1 January
+2027 (CWD41 to CWD43). Work finished before then was done under version 2, and
+its records stay as they are.
+
+**MUST** apply datum version 3.1 to all work from 1 January 2027.
+
+**MUST** take these from the datum, not from this document, which repeats them:
+the meaning of the tags in How to read this document, and in 7.13 the running of
+the same checks everywhere, the typography scan and the form of commit messages.
+
+The on device tests do not run on every push, as the datum asks of the full test
+suite (deviation D13). 8.16 says when they run. The git hooks are turned on by
+the tracked folder rather than by an installer (deviation D14).
+
+## 8.18 Implementation details
+
+Extends 1.5, 2.1, 2.3 and 2.4. 1 January 2027 (CWD41). Datum version 3.1 allows
+an implementation detail here only with the reason it must be included.
+
+These stay, for these reasons:
+
+- **Android 14 (API 34) as the minimum** (1.5). It decides which phones can
+  install Thymian, and it is the Android version of the phone Thymian is for.
+- **The Android widget system**: RemoteViews and its layouts (2.2, 2.3), the
+  self updating clock view (1.3) and responsive layouts (2.4). The home screen
+  accepts a widget in no other form, and the clock must keep time while no code
+  of Thymian's is running.
+
+These are withdrawn as requirements and guidance. The build files,
+`docs/DEPENDENCIES.md` and the Plan record hold them now, and changing one needs
+no entry here:
+
+- the target API level and its tie to the Android Gradle Plugin (1.5)
+- Kotlin as the language (2.3)
+- the advice against Jetpack Glance (2.3)
+- WorkManager for the weather refresh (2.3)
+- a separate Gradle module for the domain (2.1)
+
+The domain layer stays free of Android (2.1), however it is built. Parts 3 and 4,
+the decision record and Appendix A name these details as the record of how
+Thymian was planned and built, not as requirements.
 
 # Appendix A: Unverified values and claims
 

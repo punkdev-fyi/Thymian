@@ -37,7 +37,7 @@ releases on Google Maven, 22 November 2026.
 ### WorkManager 2.12.0
 
 - **Provides:** background work that survives process death, reboots and (per the Plan soak, 9.1 and 6.1) app updates, with a network constraint; used for the weather refresh.
-- **Why the platform is not enough:** JobScheduler alone would need hand written persistence, constraint handling and rescheduling that WorkManager already does; the specification names it as guidance (2.3).
+- **Why the platform is not enough:** JobScheduler alone would need hand written persistence, constraint handling and rescheduling that WorkManager already does; the specification named it as guidance (2.3) until 1 January 2027.
 - **Maintenance:** Google, AndroidX; 2.12.0 is the latest stable, 23 September 2026.
 - **Licence:** Apache 2.0.
 - **Platform support:** API 23 and later; uses JobScheduler on this app's minimum API 34.

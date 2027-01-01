@@ -1,8 +1,9 @@
 # Implementation deviations
 
-Every departure from the engineering datum (version 2), from the
-specification, or from a contract: the rule, what is done instead, why, the
-decision that allowed it, and the covering test. Newest last.
+Every departure from the engineering datum (version 3.1; version 2
+until 1 January 2027), from the specification, or from a contract: the rule,
+what is done instead, why, the decision that allowed it, and the covering test.
+Newest last.
 
 ## D1. XML comment delimiters exempt from the hyphen run rule
 
@@ -103,3 +104,19 @@ decision that allowed it, and the covering test. Newest last.
 - **Specification:** amended on 1 January 2027, section 7.5.
 - **Follow up, 24 November 2026:** the schedule was enqueued with `KEEP`, so a phone that had scheduled it before this change kept the network requirement. The Pixel did, and with background data off for the app on mobile data its refresh never ran away from Wi-Fi. The schedule now uses `UPDATE`, covered by `WeatherRefreshScheduleTest`.
 - **Covering test:** none automated; on the API 34 emulator with the network off, a tap logged `failure=NETWORK` and the widget showed the stale symbol over the last good weather (evidence in `docs/evaluation/evidence/cwe6/`).
+
+## D13. On device tests do not run on every push
+
+- **Rule:** datum Stage three: every push to `main` and every pull request runs the full test suite.
+- **Instead:** CI runs every test that needs no Android device. The on device tests run by hand, on the Pixel and an API 34 emulator, before a release (specification 8.16).
+- **Why:** an emulator in CI would slow every push and can fail for reasons that are not faults in the software. The cost is that a fault only these tests can catch may stay on `main` until the next run.
+- **Decision:** CWD42, 1 January 2027.
+- **Covering test:** none; `docs/HARDWARE_COMPATIBILITY.md` records each run.
+
+## D14. Hooks turned on from the tracked folder
+
+- **Rule:** datum 0.1, guidance: where strangers' branches are checked out, install small fixed hooks that call the tracked ones.
+- **Instead:** `core.hooksPath` points at `.githooks`, as in `punkdev-fyi/template`.
+- **Why:** it takes one command and no installer, and no stranger's branch has been checked out here. Until that changes, the risk the guidance names, a branch adding a hook that runs when it is checked out, does not arise. Revisit before checking out a pull request from outside.
+- **Decision:** CWD43, 1 January 2027.
+- **Covering test:** none; `.githooks/tests/test-hooks.sh` tests the hooks turned on this way.

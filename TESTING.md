@@ -41,6 +41,7 @@ before it is trusted.
 | On device test name rule | A comma planted in an on device test name was reported at its line, 22 November 2026 |
 | Place search mutation test | With the coordinate check removed from the place search parser it failed, 22 November 2026 |
 | Weather icon conversion | A one dp change planted in a committed drawable was not caught at first because Gradle called the tests up to date; the drawables, lookup and SVGs were declared as test inputs, and the planted change then failed the test, 22 November 2026 |
+| The git hooks | Seven faults planted one at a time in copies of the hooks, 1 January 2027: pushing over commits not fetched, deleting `main`, failing hook tests at a push, a missing `build.sh`, a vendor address, a robot mark and an AI assisted line. Six had gone unnoticed, and deleting `main` was refused only by another rule. Cases were added, and each fault then failed the tests |
 | On device tests | Failed first because nothing they call existed; then the en-GB date test failed on real locale data (below), 22 November 2026 |
 
 ## On device tests on the Pixel
@@ -79,6 +80,9 @@ timestamp was changed, to the current time; its assertions are as written.
 - Fuzzing uses a seeded mutation test over recorded fixtures in plain JUnit
   instead of a fuzzing engine (CWD20): `OpenMeteoForecastMutationTest`, seed
   20261122, run by `./gradlew :domain:test` on every push.
+
+- The on device tests are not part of the run on every push, because CI has no
+  Android device (deviation D13). They run by hand before a release.
 
 ## Gates belonging to the owner
 

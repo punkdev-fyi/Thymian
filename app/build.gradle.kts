@@ -16,7 +16,7 @@ val releaseKeyPasswordFromEnvironment: String? = providers.environmentVariable(k
 
 android {
     namespace = "fyi.punkdev.thymian"
-    // Newest stable API level supported by AGP 9.5 (specification 1.5, CWD2).
+    // Newest stable API level supported by AGP 9.5 (CWD2).
     compileSdk = 37
 
     defaultConfig {
@@ -61,7 +61,7 @@ kotlin {
 
 dependencies {
     implementation(project(":domain"))
-    // Background refresh (specification 2.3 guidance; docs/DEPENDENCIES.md).
+    // Background refresh (docs/DEPENDENCIES.md).
     implementation(libs.androidx.work.runtime)
 
     // On device tests for what only Android can answer, such as locale date patterns and RemoteViews.

@@ -56,6 +56,7 @@ Studio's new project flow). Current Gradle is 9.9.2, built 19 November 2026
 ## 2. Reference implementations
 
 Datum requirement: read the three named repositories and record what was taken.
+(Datum version 3 names two more, read on 1 January 2027: section 23.)
 Each was confirmed to exist at the exact path with `git ls-remote` and `gh api`
 before cloning, then shallow cloned into the session scratch directory.
 
@@ -1533,4 +1534,97 @@ test can show were seen failing before their fix:
 
 Open: the specification still applies datum version 2, while the datum is at
 version 3.1. Moving to it means reading the whole specification against the new
-version, so it is left for a decision of its own.
+version, so it is left for a decision of its own. (Done 1 January 2027, section 23.)
+
+## 23. Datum version 3.1
+
+1 January 2027. The specification moved from datum version 2 to version 3.1
+(specification 8.17 and 8.18). Thymian was read at commit 5baa436. The datum was
+read at commit 4e84889 of its own repository and compared line by line with
+version 2 at 330036b. Everything the comparison showed as new or changed:
+
+| Datum rule | State | Evidence |
+|---|---|---|
+| The opening names the version applied | Changed now | Specification, Governing standard; deviations opening |
+| Every change evidenced in the specification, and newer text names what it replaces | Met | Specification Parts 7 and 8, with a dated pointer on each replaced line |
+| No implementation detail without a stated reason | Changed now | CWD41, specification 8.18 |
+| Permission for git writes asked in each session | Met | Asked and given for commits on a branch, not for a push. No departure from the version 2 ban was on record, so there is none to close |
+| `main` the only lasting branch, pushed directly, its CI checked after a push | Met | One branch on GitHub; run 53186543357 passed at 5baa436 |
+| One worktree for each piece of work, then merged and removed | Met so far | This change was made in one; merging and removing it follow the push |
+| Three tracked hooks, on in every clone, with the command in the README | Met | `.githooks/`, README Build section |
+| Hooks check a copy of the index or commit | Met | `.githooks/library.sh`, `copy_index` and `copy_commit` |
+| Each hook rule seen to refuse a planted violation | Changed now | Below |
+| The same checks in CI, from the same scripts | Met | `.github/workflows/ci.yml` |
+| Guidance: small fixed hooks where strangers' branches are checked out | Departed from | CWD43, deviation D14 |
+| Commit message form and no attribution lines | Met | `.githooks/check-message.sh`, and `check-history.sh` from eb8664b on |
+| Reference implementations for hooks and trunk based work | Changed now | Below |
+| Every check on every push to `main`, the full test suite included | Departed from in part | CWD42, deviation D13 |
+| `docs/SPECIFICATION.md` always present | Met | It is |
+| 0.17 items 21 to 24 added, the others keeping their numbers | Met | The items cited in D8 and `TESTING.md` are unchanged |
+| Datum rules are referenced, not restated | Changed now | The new hook rules made 7.13 a repeat; specification 8.17 points to the datum |
+
+### 23.1 Hook references
+
+Both were confirmed to exist at the exact path with `gh api`, then read from
+local clones at the commit GitHub gave as the newest.
+
+| Repository | Commit read | What was read and taken |
+|---|---|---|
+| https://github.com/punkdev-fyi/template | 2c033d0d61d67336269e609ebc657ef39c32c07c | Every hook, the hook tests and the README. Thymian's hooks are these, with three differences: the copy is made a git repository for the typography check, history before eb8664b is left alone, and the first push of `main` starts from there |
+| https://github.com/punkdev-fyi/tfii | f9547c47f23784659e83f702e83e16a7c9ff6306 | The hooks README, `install.sh`, `pre-push` and the start of `checks.sh`. Nothing taken; its installer is the alternative in CWD43 |
+
+### 23.2 Hook tests
+
+Seven faults were planted, each in its own scratch copy of the hooks. Six went
+unnoticed by the 24 checks: pushing over commits not fetched, failing hook tests
+at a push, a missing `build.sh`, a vendor address, a robot mark and an AI
+assisted line. The seventh, deleting `main`, was refused only by the rule against
+overwriting it. Seven checks were added, and four of the cases now also require
+the refusal to give its own reason. There are 31 checks, and each planted fault
+fails them. The hooks themselves did not change.
+
+### 23.3 Decisions
+
+**CWD41. Implementation details in the specification**
+
+1. Blocked: which implementation details stay in the specification.
+2. Why: datum 3.1 allows one only with a stated reason, and none was stated.
+3. Options: keep two and withdraw five; keep all with reasons.
+4. Trade offs: withdrawing means the specification no longer requires them;
+   keeping all needs thin reasons, and an entry for each tool change.
+5. Recommendation: keep two, withdraw five.
+
+**CWD42. On device tests on every push**
+
+1. Blocked: whether the 102 on device tests must run on every push to `main`.
+2. Why: the datum asks for the full test suite, and CI has no Android device.
+3. Options: record a deviation; run an emulator in CI.
+4. Trade offs: a deviation can let a fault stay on `main` until the next run by
+   hand; an emulator slows each push and can fail for no fault in the software.
+5. Recommendation: record a deviation.
+
+**CWD43. How the hooks are turned on**
+
+1. Blocked: whether to keep `core.hooksPath` pointing at `.githooks`.
+2. Why: the datum advises against it where strangers' branches are checked out;
+   the repository is public, but none has been.
+3. Options: keep it and record why; an installer like the one in tfii.
+4. Trade offs: keeping it is one command, and unsafe if that changes; an
+   installer is safer, and adds a script, its tests and a step in each clone.
+5. Recommendation: keep it and record why.
+
+**Answered 1 January 2027:** each recommendation was accepted. They are
+deviations D13 and D14, and specification 8.17 and 8.18.
+
+### 23.4 Reproduction report
+
+| Item | Value |
+|---|---|
+| Machine | macOS 27.3.1 (26C91) |
+| JDK and Gradle | OpenJDK 25.0.4.1; Gradle 9.9.2 from the wrapper |
+| Commands | `./build.sh` and `sh .githooks/tests/test-hooks.sh` |
+| Unit tests | 235: domain 214, typography scanner 14, icon conversion 7. None failed or skipped |
+| Hook checks | 31 passed |
+| Lint, ktlint and warnings | Clean, with warnings as errors |
+| On device tests | Not run: the app's code did not change, only two comments in its build file |
+| Gates | None cleared or claimed |
