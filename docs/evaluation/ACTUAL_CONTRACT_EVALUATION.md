@@ -1583,6 +1583,11 @@ overwriting it. Seven checks were added, and four of the cases now also require
 the refusal to give its own reason. There are 31 checks, and each planted fault
 fails them. The hooks themselves did not change.
 
+The first CI run with the new checks, 53196735988 at d179258, failed: one case
+cloned the test remote without naming `main`, and the default branch there is
+`master`. The same failure was seen on the Mac with git's default branch set to
+`master`. The clone now names `main`, and the checks pass with either setting.
+
 ### 23.3 Decisions
 
 **CWD41. Implementation details in the specification**

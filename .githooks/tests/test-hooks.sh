@@ -75,7 +75,8 @@ git reset -q --hard HEAD~1; echo 'exit 1' >.githooks/tests/test-hooks.sh; git ad
 label='failing hook tests at push'; bad git push -q origin main; because 'the hook checks failed'
 git reset -q --hard HEAD~2; echo b >b; git add b; git commit -q -m 'feat(app): other' -m 'Body.'
 label='overwrite main'; bad git push -q --force origin main
-git clone -q "$work/remote" "$work/other"
+# Named, because the remote's own default branch follows the machine's git settings.
+git clone -q -b main "$work/remote" "$work/other"
 git -C "$work/other" -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit -q --allow-empty -m 'feat(app): elsewhere' -m 'Body.'
 git -C "$work/other" push -q origin main
 label='overwrite commits not fetched'; bad git push -q --force origin main; because 'commits that are not here'
