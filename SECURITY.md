@@ -2,6 +2,16 @@
 
 The threat model, the accepted risks, and the limits stated plainly.
 
+## Reporting a vulnerability
+
+Report it privately at
+<https://github.com/punkdev-fyi/Thymian/security/advisories/new>, or with
+"Report a vulnerability" on the repository's Security tab. Please do not open a
+public issue for it.
+
+Only the [latest release](https://github.com/punkdev-fyi/Thymian/releases/latest)
+gets fixes.
+
 ## Trust boundaries
 
 1. **Network responses** from Open-Meteo (forecast and geocoding) are
@@ -19,10 +29,20 @@ The threat model, the accepted risks, and the limits stated plainly.
 
 ## What Thymian exposes
 
-- No exported activity yet. The widget provider is exported because the
-  launcher must reach it; its intent filter lists only the widget update
-  action, and any app could still send it an explicit broadcast, which
-  `AppWidgetProvider` handles only for the widget actions it knows.
+- Two exported activities, which any app can open:
+  - the home screen icon's (`FrontDoorActivity`), which reads nothing from the
+    intent that opened it. It opens a placed widget's settings, or explains how
+    to add a widget.
+  - the widget settings screen (`WidgetSettingsActivity`), exported because the
+    launcher opens it. It reads only a widget number, and closes without one.
+    Nothing is saved until Save is tapped, and the app that opened it gets back
+    only that number.
+- The widget provider is exported because the launcher must reach it. Its intent
+  filter lists the widget update and locale change actions. Any app could still
+  send it an explicit broadcast, which it handles only for those and the other
+  widget actions `AppWidgetProvider` knows.
+- The activity behind the widget's taps and the receiver that restarts the
+  refresh schedule are not exported.
 - No network listener, no content provider, no shared files.
 - Pending intents for the tap targets (CWE6) are immutable with explicit
   targets, as Android 14 requires.
