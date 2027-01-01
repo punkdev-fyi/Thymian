@@ -8,6 +8,7 @@ import fyi.punkdev.thymian.domain.background.BackgroundWatch
 import fyi.punkdev.thymian.domain.diagnostics.DiagnosticsHistory
 import fyi.punkdev.thymian.domain.diagnostics.KeyValueDiagnosticsHistory
 import fyi.punkdev.thymian.domain.location.KeyValueLocationPreferenceStore
+import fyi.punkdev.thymian.domain.location.KeyValueRememberedLocationStore
 import fyi.punkdev.thymian.domain.location.LocationPreference
 import fyi.punkdev.thymian.domain.location.LocationPreferenceStore
 import fyi.punkdev.thymian.domain.location.LocationResolver
@@ -74,7 +75,12 @@ object CompositionRoot {
     fun refreshWeather(context: Context): RefreshWeather {
         val applicationContext = context.applicationContext
         return RefreshWeather(
-            locationResolver = LocationResolver(PlatformDeviceLocationSource(applicationContext), systemClock),
+            locationResolver =
+                LocationResolver(
+                    PlatformDeviceLocationSource(applicationContext),
+                    KeyValueRememberedLocationStore(SharedPreferencesKeyValueStore(applicationContext, LOCATION_PREFERENCES_NAME)),
+                    systemClock,
+                ),
             weatherSource = HttpWeatherSource(),
             placeNameSource = GeocoderPlaceNameSource(applicationContext, applicationContext.resources.configuration.locales[0]),
             snapshotStore = weatherSnapshotStore(applicationContext),

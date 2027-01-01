@@ -72,6 +72,7 @@ enum class LocationSourceUsed {
     DEVICE_RECENT,
     DEVICE_CURRENT,
     DEVICE_LAST_KNOWN,
+    DEVICE_REMEMBERED,
     FIXED_FALLBACK,
 }
 

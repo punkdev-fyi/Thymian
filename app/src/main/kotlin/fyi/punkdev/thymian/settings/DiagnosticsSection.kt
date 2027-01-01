@@ -102,6 +102,7 @@ class DiagnosticsSection(
                 LocationSourceUsed.DEVICE_RECENT -> R.string.diagnostics_source_device_recent
                 LocationSourceUsed.DEVICE_CURRENT -> R.string.diagnostics_source_device_current
                 LocationSourceUsed.DEVICE_LAST_KNOWN -> R.string.diagnostics_source_device_last_known
+                LocationSourceUsed.DEVICE_REMEMBERED -> R.string.diagnostics_source_device_remembered
                 LocationSourceUsed.FIXED_FALLBACK -> R.string.diagnostics_source_fixed_fallback
             },
         )

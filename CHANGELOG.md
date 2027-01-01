@@ -12,6 +12,9 @@ tag also names the gates cleared at that commit.
 - With the temperature hidden, TalkBack now reads the place, the weather
   condition and whether the weather is out of date. Before, it read only the
   place.
+- Without Allow all the time, the weather now keeps refreshing in the
+  background for the last location the phone gave. Before, the phone gave no
+  location there and the refresh failed.
 
 ## [1.0.4] - 2026-11-24
 

@@ -3,6 +3,7 @@ package fyi.punkdev.thymian.domain.weather
 import fyi.punkdev.thymian.domain.location.Coordinates
 import fyi.punkdev.thymian.domain.location.FakeDeviceLocationSource
 import fyi.punkdev.thymian.domain.location.FixedPlace
+import fyi.punkdev.thymian.domain.location.KeyValueRememberedLocationStore
 import fyi.punkdev.thymian.domain.location.LocatedFix
 import fyi.punkdev.thymian.domain.location.LocationMode
 import fyi.punkdev.thymian.domain.location.LocationPermission
@@ -41,7 +42,12 @@ class RefreshWeatherTest {
         placeNameSource: PlaceNameSource = FakePlaceNameSource("Berlin"),
         preference: LocationPreference = LocationPreference(LocationMode.AUTOMATIC),
     ): RefreshOutcome =
-        RefreshWeather(LocationResolver(device) { now }, weatherSource, placeNameSource, snapshotStore) { now }.refresh(preference)
+        RefreshWeather(
+            LocationResolver(device, KeyValueRememberedLocationStore(InMemoryKeyValueStore())) { now },
+            weatherSource,
+            placeNameSource,
+            snapshotStore,
+        ) { now }.refresh(preference)
 
     @Test
     fun `a successful refresh stores and reports the new snapshot`() {

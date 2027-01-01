@@ -1481,6 +1481,10 @@ Each was found by reading and has not been reproduced on a phone:
    phone may withhold it from an app in the background without Allow all the
    time, which would leave only the fixed place, or `location_unavailable`.
    Likely fix: keep the last location used. Needs a check on a phone first.
+   (Confirmed on the API 34 emulator and fixed, 1 January 2027, specification
+   8.2. With a location available and only While using the app allowed, a
+   background refresh gave `location_unavailable reason=NO_FIX`; with Allow all
+   the time the same refresh worked.)
 3. **PRIVACY.md is out of step.** It says the last known location stays in app
    storage; the software stores the last weather with its place name, not
    coordinates, unless a fixed place is chosen. It does not mention the apps

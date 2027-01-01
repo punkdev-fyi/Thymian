@@ -582,7 +582,7 @@ Makes the fallback in 1.3 exact (CWD25, CWD36, CWD37).
 
 **MUST** keep one location choice for all widgets. The temperature unit stays per widget.
 
-**MUST** use the first of these that is available:
+**MUST** use the first of these that is available (8.2 adds one between the fourth and the fifth):
 
 1. the fixed place, when Fixed place is selected and a place is chosen
 2. the phone's last known location, when it is no more than 60 minutes old
@@ -687,6 +687,20 @@ Extends 1.4. 1 January 2027. The condition was spoken only as part of the
 temperature, so hiding the temperature silenced it.
 
 **MUST**, with the temperature hidden, have TalkBack read the place name and the condition, each when it is shown, and that the weather is out of date when it is.
+
+## 8.2 Remembered location
+
+Extends 7.8. 1 January 2027. In the background, without Allow all the time, the
+phone gives no location at all, so the last known location that 1.3 asks for
+was never available there.
+
+**MUST** keep the last location the phone gave, rounded as in 7.8, replacing it each time.
+
+**MUST** use it when the phone gives no location, before falling back to the fixed place.
+
+**MUST** forget it when location permission is found refused altogether.
+
+**MUST** show it in diagnostics as its own source, and never the location itself.
 
 # Appendix A: Unverified values and claims
 

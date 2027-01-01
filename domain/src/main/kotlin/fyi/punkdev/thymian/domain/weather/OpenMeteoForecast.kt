@@ -1,5 +1,6 @@
 package fyi.punkdev.thymian.domain.weather
 
+import fyi.punkdev.thymian.domain.location.CoordinateRounding
 import fyi.punkdev.thymian.domain.location.Coordinates
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -9,8 +10,6 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
-import java.math.BigDecimal
-import java.math.RoundingMode
 
 /** What the widget shows from one forecast response. */
 data class CurrentWeather(
@@ -56,9 +55,6 @@ object OpenMeteoForecast {
 
     private const val ENDPOINT = "https://api.open-meteo.com/v1/forecast"
 
-    // Two decimal places is about a kilometre: enough for the weather, and no more precise than needed.
-    private const val COORDINATE_DECIMAL_PLACES = 2
-
     private val PLAUSIBLE_CELSIUS = -100.0..70.0
     private val WMO_CODE_RANGE = 0..99
     private const val CELSIUS_UNIT = "°C"
@@ -78,7 +74,8 @@ object OpenMeteoForecast {
     private val KNOWN_CURRENT_FIELDS = setOf("time", "interval", "temperature_2m", "weather_code", "is_day")
 
     fun requestUrl(coordinates: Coordinates): String =
-        "$ENDPOINT?latitude=${rounded(coordinates.latitudeDegrees)}&longitude=${rounded(coordinates.longitudeDegrees)}" +
+        "$ENDPOINT?latitude=${CoordinateRounding.asText(coordinates.latitudeDegrees)}" +
+            "&longitude=${CoordinateRounding.asText(coordinates.longitudeDegrees)}" +
             "&current=temperature_2m,weather_code,is_day&temperature_unit=celsius&forecast_days=1"
 
     fun parse(body: ByteArray): ForecastParseResult {
@@ -122,7 +119,4 @@ object OpenMeteoForecast {
     private fun JsonElement.numberOrNull(): JsonPrimitive? = (this as? JsonPrimitive)?.takeIf { primitive -> !primitive.isString }
 
     private fun rejected(rejection: ForecastRejection) = ForecastParseResult.Rejected(rejection)
-
-    private fun rounded(degrees: Double): String =
-        BigDecimal(degrees.toString()).setScale(COORDINATE_DECIMAL_PLACES, RoundingMode.HALF_UP).toPlainString()
 }

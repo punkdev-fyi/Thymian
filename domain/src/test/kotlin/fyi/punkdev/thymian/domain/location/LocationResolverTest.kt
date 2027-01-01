@@ -1,5 +1,6 @@
 package fyi.punkdev.thymian.domain.location
 
+import fyi.punkdev.thymian.domain.settings.InMemoryKeyValueStore
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.time.Duration
@@ -26,7 +27,7 @@ class LocationResolverTest {
     private fun resolve(
         device: FakeDeviceLocationSource,
         preference: LocationPreference,
-    ): LocationResolution = LocationResolver(device) { now }.resolve(preference)
+    ): LocationResolution = LocationResolver(device, KeyValueRememberedLocationStore(InMemoryKeyValueStore())) { now }.resolve(preference)
 
     @Test
     fun `a chosen fixed place wins without touching the device`() {
