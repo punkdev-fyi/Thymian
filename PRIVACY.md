@@ -2,16 +2,18 @@
 
 Thymian handles one piece of personal data: where the phone is. This states
 what is collected, where it goes, how long it stays and what Thymian does not
-protect against. Parts marked as arriving later describe the design decided in
-the specification; the current build collects nothing.
+protect against.
 
 ## What is collected
 
 - **Approximate location** (Android's coarse location, about a 3 square
-  kilometre area), from CWE5. Precise location is never requested.
+  kilometre area). Precise location is never requested.
 - **A fixed place** chosen by searching a place name, if the user picks one.
 - **Widget settings** per widget: colours, opacity, corner radius, which
-  elements show, clock mode and temperature unit.
+  elements show, clock mode, temperature unit, and the apps chosen to open when
+  the time or the weather is touched.
+- **The list of installed apps** that have a home screen icon, read only while
+  the app choice is open. Only the chosen app is kept.
 
 Nothing else: no account, no identifiers, no contacts, no usage data.
 
@@ -31,9 +33,14 @@ tracking or advertising (specification 1.4).
 
 ## How long it stays
 
-- The last known location and last weather result stay in app storage on the
-  phone so the widget can show something when a refresh fails. They are
-  replaced on each refresh and deleted when the app is uninstalled.
+- The last location the phone gave, rounded to about a kilometre, and the last
+  weather with its place name stay in app storage on the phone, so the widget
+  can refresh when the phone gives no location and show something when a
+  refresh fails. Each new one replaces the last. The location is also deleted at
+  the next refresh that finds location permission refused.
+- A fixed place stays, with its name and coordinates, until another is chosen.
+- The newest 60 diagnostics events stay, and older ones are dropped.
+- All of it is deleted when the app is uninstalled.
 - Widget settings are deleted when their widget is removed.
 - Nothing is backed up to the cloud or copied in a device transfer
   (`app/src/main/res/xml/data_extraction_rules.xml`).
@@ -41,7 +48,9 @@ tracking or advertising (specification 1.4).
 ## Logs and diagnostics
 
 Logs and the diagnostics history record which location source was used and
-why a refresh failed, never coordinates or place names (datum 0.15). The Copy
+why a refresh failed, never coordinates or place names (datum 0.15). They also
+record touches on the widget, and when and why the phone held the app back in
+the background. An app chosen in settings is never named. The Copy
 diagnostics button (CWD31) copies that history as text for the user to send if
 they choose; it contains no location.
 

@@ -1489,7 +1489,8 @@ Each was found by reading and has not been reproduced on a phone:
    storage; the software stores the last weather with its place name, not
    coordinates, unless a fixed place is chosen. It does not mention the apps
    chosen for touches, and its opening still says the current build collects
-   nothing.
+   nothing. (Corrected 1 January 2027, with the remembered location of
+   specification 8.2.)
 4. **No backoff.** CWE6 asks for the periodic refresh to have backoff. A failed
    refresh is never retried early; the next attempt is the next scheduled one.
    No decision or deviation covers this. Either add a retry, or decide that the
