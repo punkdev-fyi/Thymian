@@ -65,6 +65,9 @@ a gate was cleared. Rows recording observations by the agent say so.
 | 2026-11-22 | Pixel 10 Pro | Unreleased 1.0.3 debug | Clock tap opening a chosen app | Owner | Works; the chosen app opened from the time |
 | 2026-11-22 | None, checked from the release page | Release 1.0.3 | Published APK downloaded and checked | Agent | Signed with the 1.0.0 certificate (v2); versionCode 4, minimum API 34, target 37 |
 | 2026-11-24 | None, checked from the release page | Release 1.0.4 | Published APK downloaded and checked | Agent | Signed with the 1.0.0 certificate (v2); versionCode 5, minimum API 34, target 37 |
+| 2027-01-01 | Emulator API 34 and Pixel 10 Pro | Unreleased debug after 1.0.4 | On device tests, 85 | Agent, instrumentation runner | All pass on both |
+| 2027-01-01 | Emulator API 34 | Unreleased debug after 1.0.4 | Background refresh with location allowed only while in use, before and after the fix | Agent, over adb, with a test location | `reason=NO_FIX` before; `location_source=DEVICE_REMEMBERED` and refreshed after |
+| 2027-01-01 | Emulator API 34 | Unreleased debug after 1.0.4 | Scheduled refresh with the network off, then back on | Agent, over adb | Failed at 18:04 with `failure=NETWORK`, retried at 18:14 and refreshed |
 
 Correction, 22 November 2026: during the CWE2 check the owner reported that no
 Thymian widget had been on the Pixel's home screen, and placed one then. The
