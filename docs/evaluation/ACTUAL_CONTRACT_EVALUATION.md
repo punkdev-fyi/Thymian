@@ -1457,3 +1457,35 @@ O=punkdev, C=GB, certificate SHA-256
 fyi.punkdev.thymian, versionCode 1, versionName 1.0.0, minimum API 34, target
 API 37. It installed fresh on the API 34 emulator, replacing the debug build
 there after an uninstall.
+
+## 20. Specification brought up to date
+
+1 January 2027. The specification had not been amended since 22 November 2026,
+while releases 1.0.1 to 1.0.4 changed what the software does. Part 7 was
+written by reading the source, resources and manifest at commit 5ab5958, the
+changelog, the deviations, the field notes and this record. No device was used.
+
+Found while comparing, and not written into the specification as intended.
+Each was found by reading and has not been reproduced on a phone:
+
+1. **Condition not read out when the temperature is hidden.** Specification 1.4
+   requires TalkBack to read the condition. The weather icon is marked as
+   decorative and its condition is spoken as part of the temperature, so with
+   Show temperature off and Show weather icon on, neither the condition nor the
+   stale state is read. Likely fix: give the icon the description whenever the
+   temperature is hidden.
+2. **Last known location without background access.** Specification 1.3 requires
+   the last known location as a fallback, including when background access is
+   refused. Thymian asks the phone for it and keeps no copy of its own. The
+   phone may withhold it from an app in the background without Allow all the
+   time, which would leave only the fixed place, or `location_unavailable`.
+   Likely fix: keep the last location used. Needs a check on a phone first.
+3. **PRIVACY.md is out of step.** It says the last known location stays in app
+   storage; the software stores the last weather with its place name, not
+   coordinates, unless a fixed place is chosen. It does not mention the apps
+   chosen for touches, and its opening still says the current build collects
+   nothing.
+4. **No backoff.** CWE6 asks for the periodic refresh to have backoff. A failed
+   refresh is never retried early; the next attempt is the next scheduled one.
+   No decision or deviation covers this. Either add a retry, or decide that the
+   30 minute schedule is enough and amend the specification.

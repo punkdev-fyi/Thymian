@@ -83,6 +83,7 @@ decision that allowed it, and the covering test. Newest last.
 - **Instead:** a closed section on the settings screen, shown on Xiaomi, Redmi and POCO phones, naming Autostart and No restrictions and opening the app's standard system settings page. It gives no exact menu paths and says names can differ.
 - **Why:** CWP7 could not run on the Xiaomi (CWD30), so no HyperOS menu was checked and none is invented (datum 0.2). A section beside diagnostics, closed by default, keeps the settings screen short, as asked for diagnostics.
 - **Decision:** CWD30 for the missing evidence; the section form follows the direction to keep diagnostics in a closed drawer, 22 November 2026.
+- **Specification:** amended on 1 January 2027, section 7.7.
 - **Covering test:** `BatteryGuidanceSectionTest`; `BatteryGuidanceTest` for the manufacturer check.
 
 ## D10. Refresh loop fix landed before its test
@@ -99,5 +100,6 @@ decision that allowed it, and the covering test. Newest last.
 - **Instead:** the periodic refresh and the one off refreshes run without a network constraint.
 - **Why:** WorkManager holds constrained work until a network appears, so while offline nothing ran, nothing re-rendered, the stale indicator never appeared and diagnostics never recorded the failure; CWE6's Done when needs both. Offline, an attempt now fails within the throttle and records `failure=NETWORK`.
 - **Decision:** CWD39, 22 November 2026.
+- **Specification:** amended on 1 January 2027, section 7.5.
 - **Follow up, 24 November 2026:** the schedule was enqueued with `KEEP`, so a phone that had scheduled it before this change kept the network requirement. The Pixel did, and with background data off for the app on mobile data its refresh never ran away from Wi-Fi. The schedule now uses `UPDATE`, covered by `WeatherRefreshScheduleTest`.
 - **Covering test:** none automated; on the API 34 emulator with the network off, a tap logged `failure=NETWORK` and the widget showed the stale symbol over the last good weather (evidence in `docs/evaluation/evidence/cwe6/`).

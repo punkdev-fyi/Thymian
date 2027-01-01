@@ -17,6 +17,10 @@ and modules are named, Part 0 refers to the datum instead of restating it, the
 Plan record path and licence file name follow the datum, the font requirement
 follows CWD3, and the decision record is completed.
 
+Revision of 1 January 2027, adding Part 7: the behaviour, screens, limits and
+rules settled or changed from 22 November 2026 up to release 1.0.4. Each line
+that Part 7 replaces carries a dated note where it stands.
+
 ## Governing standard
 
 This specification applies ENGINEERING_DATUM.md **version 2, dated 20 September
@@ -72,7 +76,7 @@ Every rule in ENGINEERING_DATUM.md Part 0 applies, including its consolidated li
 
 A Xiaomi system update removed transparency from the stock HyperOS clock and weather widget. Thymian replaces it with a widget that looks like the old one, is fully transparent by default, and can be customised.
 
-There is one user, the author's partner. The app is sideloaded, never published, and used non-commercially.
+There is one user, the author's partner. The app is sideloaded, never published, and used non-commercially. (Replaced on 22 November 2026 by 7.12: it is published as GitHub releases, and not in any app store.)
 
 ## 1.2 Reference design
 
@@ -122,7 +126,7 @@ Appendix B describes the reference in more detail.
 
 **MUST** allow a fixed location chosen by place-name search, which overrides automatic location until switched back.
 
-**MUST** fall back to the last known location, then to the fixed location if one is set, when the current location cannot be obtained, including when background access is refused. **MUST** record which source was used.
+(Order of sources made exact by 7.8.) **MUST** fall back to the last known location, then to the fixed location if one is set, when the current location cannot be obtained, including when background access is refused. **MUST** record which source was used.
 
 **MUST** request the coarsest location accuracy that gives a correct place name and forecast. Coarse location is expected to be enough.
 
@@ -162,13 +166,13 @@ Appendix B describes the reference in more detail.
 
 **MUST** let the user reopen settings for an existing widget without removing it.
 
-**MUST** open the system alarm screen when the clock area is tapped (CWD12).
+**MUST** open the system alarm screen when the clock area is tapped (CWD12). (Extended on 22 November 2026 by 7.3.)
 
-**MUST** trigger an immediate weather refresh when the weather area is tapped (CWD12).
+**MUST** trigger an immediate weather refresh when the weather area is tapped (CWD12). (Extended on 22 November 2026 by 7.4.)
 
-**MUST** show a guidance screen for the HyperOS Autostart and battery settings identified in CWP7, on Xiaomi devices only.
+**MUST** show a guidance screen for the HyperOS Autostart and battery settings identified in CWP7, on Xiaomi devices only. (Replaced on 22 November 2026 by 7.7: a closed section of the settings screen.)
 
-**MUST** show a diagnostics section on the settings screen: last refresh time, last error, location source used, and next scheduled refresh.
+**MUST** show a diagnostics section on the settings screen: last refresh time, last error, location source used, and next scheduled refresh. (Extended by 7.6.)
 
 ### App icon
 
@@ -252,7 +256,7 @@ These are the rules this project will be reviewed against hardest.
 
 ## 2.4 Size behaviour
 
-Three size buckets, with thresholds settled in CWP4:
+Three size buckets, with thresholds settled in CWP4 and stated in 7.9:
 
 - **Small:** clock and date only.
 - **Wide:** the reference layout, with the clock block on the left and the weather block on the right.
@@ -276,7 +280,7 @@ Open-Meteo forecast API for current conditions, plus the Open-Meteo geocoding AP
 
 **MUST** read keystore and key passwords from outside the repository, for example environment variables or the user-level Gradle properties file, and **MUST** fail the release build with a clear message when they are missing.
 
-**MUST** provide a GitHub Actions workflow in the repository that, on every push and pull request, runs the unit tests, lint and the em dash check, and builds a debug APK uploaded as a workflow artefact (CWD10).
+**MUST** provide a GitHub Actions workflow in the repository that, on every push and pull request, runs the unit tests, lint and the em dash check, and builds a debug APK uploaded as a workflow artefact (CWD10). (Extended by 7.13.)
 
 **MUST NOT** give the workflow access to the release keystore. Release builds happen on the author's Mac only.
 
@@ -371,7 +375,7 @@ Each phase lists Work, Excluded, Assumptions to verify, Tests first, and Done wh
 
 ## CWE6. Refresh, resilience and diagnostics
 
-**Work:** 30 minute periodic refresh with a network constraint and backoff; tap-to-refresh on the weather area; alarm screen on the clock area; refresh after boot and after app update; the stale indicator; the HyperOS guidance screen, shown on Xiaomi devices only; the diagnostics section; structured logging for every refresh outcome.
+**Work:** 30 minute periodic refresh with a network constraint and backoff (the network constraint was removed on 22 November 2026, see 7.5); tap-to-refresh on the weather area; alarm screen on the clock area; refresh after boot and after app update; the stale indicator; the HyperOS guidance screen, shown on Xiaomi devices only; the diagnostics section; structured logging for every refresh outcome.
 
 **Excluded:** new visual features.
 
@@ -381,7 +385,7 @@ Each phase lists Work, Excluded, Assumptions to verify, Tests first, and Done wh
 
 ## CWE7. Accessibility, attribution and finish
 
-**Work:** content descriptions for every element; provider attribution on the settings screen; app icon; README sections covering how to build, sign and install over USB, and how to get the debug APK from the workflow.
+**Work:** content descriptions for every element; provider attribution on the settings screen; app icon; README sections covering how to build, sign and install over USB, and how to get the debug APK from the workflow (moved on 22 November 2026 to `docs/BUILDING.md`, deviation D9).
 
 **Tests first:** a test that every view in every widget layout has a content description or is marked as decorative.
 
@@ -414,7 +418,7 @@ Run the full checklist on the Xiaomi 11T Pro. Run items 1 to 6, 9, 10 and 11 on 
 
 | ID | Decision | Answer | Applied in |
 |---|---|---|---|
-| CWD1 | Name, application ID, repository | Thymian; fyi.punkdev.thymian; https://github.com/TheScottBot/Thymian | Header, CWE1 |
+| CWD1 | Name, application ID, repository | Thymian; fyi.punkdev.thymian; https://github.com/TheScottBot/Thymian (now https://github.com/punkdev-fyi/Thymian, 1 January 2027) | Header, CWE1 |
 | CWD2 | minSdk and targetSdk | minSdk 34; targetSdk newest stable supported by current AGP | 1.5, 2.4, CWE1 |
 | CWD3 | Font rendering approach | System `sans-serif-light` in the shared style; JetBrains Mono a later field experiment | 1.3, CWE2 |
 | CWD4 | Weather icon set | Meteocons (MIT) | 1.3, 2.5, CWE5 |
@@ -425,14 +429,254 @@ Run the full checklist on the Xiaomi 11T Pro. Run items 1 to 6, 9, 10 and 11 on 
 | CWD9 | Legibility | Fixed soft shadow in a shared style; not a setting | 1.3, 2.2, CWE2 |
 | CWD10 | Build and distribution | Local builds plus a GitHub Actions workflow producing a debug APK | 2.6, CWE1 |
 | CWD11 | Project licence | MIT | Header, CWE1 |
-| CWD12 | Tap targets | Clock opens alarms; weather refreshes | 1.3, CWE6 |
+| CWD12 | Tap targets | Clock opens alarms; weather refreshes. Extended by 7.3 and 7.4 | 1.3, 7.2 to 7.4, CWE6 |
 | CWD13 | Date format | Follow device locale | 1.3, CWE2 |
 | CWD14 to CWD32 | Plan stage decisions | Recorded with their reasoning in `docs/evaluation/ACTUAL_CONTRACT_EVALUATION.md` section 10 | Throughout |
 | CWD33 | App and widget icon | The Thyme app icon, redrawn as an Android vector drawable | 1.3, CWE7 |
+| CWD34 to CWD40 | Decisions made while building | Recorded with their reasoning in `docs/evaluation/ACTUAL_CONTRACT_EVALUATION.md` sections 13 to 19 | 7.5, 7.8, 7.9, 7.12 |
 
 ### Additions confirmed by the author
 
 These came from the spec writer and the author has approved them: the stale indicator, the diagnostics section, the HyperOS guidance screen, and per-widget settings. The em dash build check and the separate domain module also originate with the spec writer; the first enforces an author rule, the second remains GUIDANCE.
+
+# Part 7: Additions and changes up to release 1.0.4
+
+Written on 1 January 2027 from what release 1.0.4 does, for changes made from
+22 November 2026 onwards that the parts above did not yet hold. Where this part
+and an earlier one disagree, this part is the contract, and the line it
+replaces says so. Places where the software does not meet this document are
+bugs: they are recorded as findings in
+`docs/evaluation/ACTUAL_CONTRACT_EVALUATION.md` section 20, not written in here
+as intended.
+
+## 7.1 Home screen icon
+
+Added in 1.0.1. HyperOS hides the widgets of an app that has never been opened,
+and Thymian had no icon to open it with, so on the Xiaomi the widget never
+appeared in the widget list.
+
+**MUST** have a home screen icon.
+
+**MUST**, with at least one widget placed, open the settings of the most recently placed widget.
+
+**MUST**, with no widget placed, show a screen that explains how to add the widget by hand.
+
+**MUST** offer a button on that screen that adds the widget directly, and **MUST** leave the button out where the home screen app does not support it.
+
+**MUST** open the new widget's settings once a widget has been added from that button.
+
+## 7.2 Touches on the widget
+
+Changed in 1.0.2. HyperOS can drop a background message to an app that is not
+running, and a touch that did nothing left no trace.
+
+**MUST** act on a touch on either side without depending on the app already running, and without showing any screen of Thymian's own.
+
+**MUST** record every touch in diagnostics before acting on it, and every failure to open something, with its reason (7.6).
+
+**MUST NOT** let another app trigger these touch actions.
+
+## 7.3 Touching the time
+
+Extends 1.3 and CWD12. Changed in 1.0.2 and 1.0.3: the Xiaomi says it can show
+the alarm list, then refuses to open it.
+
+**MUST** try these in order, moving to the next whenever one is missing or refuses, and stop at the first that opens:
+
+1. the app chosen in settings, when that option is on and an app is chosen
+2. the phone's alarm list
+3. each installed clock app that Thymian knows, in this order: the standard Android clock, which Xiaomi phones use, then those of Google, Samsung, OnePlus and Oppo
+
+**MUST** decide which of the phone's own targets are available at the moment of the touch.
+
+**MUST** provide a per widget option, off by default, labelled Touching the time opens an app of your choice, with a choice of app.
+
+## 7.4 Touching the weather
+
+Extends 1.3 and CWD12. Added in 1.0.2.
+
+**MUST** refresh the weather on every touch, whatever else the touch does.
+
+**MUST** provide a per widget option, off by default, labelled Touching the weather also opens an app, with a choice of app. With it on and an app chosen, the touch also opens that app.
+
+**MUST**, for both app choices, offer every installed app that has a home screen icon except Thymian, by name, in alphabetical order, and say when a chosen app is no longer installed.
+
+## 7.5 Weather refresh
+
+Replaces the network constraint in CWE6 (CWD39, deviation D11). Work that waits
+for a network does not run at all while offline, so the stale indicator never
+appeared and no failure was recorded.
+
+**MUST** attempt the 30 minute refresh whether or not a network is available. An attempt with no network fails, is recorded, and redraws the widget.
+
+**MUST** start the schedule when settings are saved, and restore it after a reboot and after an app update.
+
+**MUST** bring a schedule stored by an older version into line with the current rules, without shifting its timing. Added in 1.0.4: a phone kept a network requirement from an earlier build, and so never refreshed on mobile data.
+
+**MUST** refresh once when settings are saved, after a reboot and after an app update.
+
+**MUST** refuse an automatic refresh within 10 minutes of the last attempt, successful or not, and record the refusal. Automatic means from the schedule, a reboot or an update. A refresh from saving settings or from a touch is never refused. This protects the weather provider from a refresh loop, which happened on 22 November 2026.
+
+**MUST NOT** start a refresh because the system asked the widget to redraw.
+
+**MUST** show the stale indicator as a small clock symbol before the temperature, in the text colour, from the first redraw after the weather is more than 60 minutes old.
+
+## 7.6 Diagnostics
+
+Extends the diagnostics section in 1.3 (CWD31). The Xiaomi cannot be tested, so
+a report copied from the phone is the only evidence of what happened on it.
+
+**MUST** show the section closed by default behind its heading. Opened, it shows the last refresh, location source, last error, next refresh, and the 10 newest events.
+
+**MUST** offer a Copy diagnostics button that puts a plain text report on the clipboard, and **MUST NOT** send the report anywhere.
+
+**MUST** start the report with the app version, then what the phone offers for the clock touch, then the current background state, then the recorded events.
+
+**MUST** keep the newest 60 events and drop older ones.
+
+**MUST** use category words only. **MUST NOT** record coordinates, place names, weather values or the name of an app chosen in settings. A known clock app from 7.3 may be named.
+
+The event names are part of this contract, because reports from different
+versions are compared:
+
+| Event | Recorded when | Says |
+|---|---|---|
+| `refreshed` | the weather was updated | location source, and whether the place was named |
+| `location_unavailable` | no location could be used | the reason |
+| `weather_unavailable` | the weather could not be fetched or used | the kind of failure, and the location source |
+| `throttled` | an automatic refresh was refused (7.5) | what asked for it |
+| `tapped` | either side was touched | the side, and the target or action |
+| `tap_failed` | something did not open | the side and the reason |
+| `tap_fallback` | the clock touch moved on to its next target | the new target |
+| `refresh_gap` | automatic runs were more than 90 minutes apart | the minutes, and the standby levels the phone moved the app through |
+| `process_exit` | the phone stopped the app since the previous automatic run | the phone's reason, at the time it happened |
+| `background_state` | the state differs from the last one recorded | standby level, battery saver, device idle, background restriction, battery optimisation, and whether the network is blocked in the background |
+
+The last three were added in 1.0.4, after the Pixel went about 20 hours without
+a refresh and nothing recorded why.
+
+**MUST** check for those three at every automatic run, including one that is then refused as too soon.
+
+**MUST** record the network as unknown, not as allowed, for a reading taken while the app is on screen, because the background limit does not apply then.
+
+## 7.7 Settings screen
+
+**MUST** show, from top to bottom: the live preview, the data credit, the background data notice when it applies, location, the widget's own settings, the Xiaomi battery guidance when it applies, diagnostics, and Save.
+
+**MUST** change nothing on the widget or in the stored location until Save is touched. Leaving the screen without saving while adding a widget leaves no widget behind.
+
+**MUST** show the background data notice when the last automatic run that could tell found the network blocked in the background. Added in 1.0.4. It says that the weather stops updating away from Wi-Fi, in plain sight and not in a closed section, because documents go unread.
+
+**MUST** give that notice a button, Allow background data, that opens the phone's page for that setting, or the app's own page in the system settings where the phone has none.
+
+**MUST** show the battery guidance (D12) on Xiaomi, Redmi and POCO phones only, as a section closed by default. It names Autostart and No restrictions, says the names can differ, and opens the app's own page in the system settings. **MUST NOT** state exact HyperOS menu paths while none has been checked.
+
+**MUST** offer each colour as named swatches and as six hex digits, and ignore a typed colour until it is complete.
+
+**MUST** note under the corner radius that the home screen may round corners further (CWD35).
+
+## 7.8 Location
+
+Makes the fallback in 1.3 exact (CWD25, CWD36, CWD37).
+
+**MUST** keep one location choice for all widgets. The temperature unit stays per widget.
+
+**MUST** use the first of these that is available:
+
+1. the fixed place, when Fixed place is selected and a place is chosen
+2. the phone's last known location, when it is no more than 60 minutes old
+3. a fresh location, waiting about 30 seconds at most
+4. the phone's last known location, however old
+5. the fixed place, when one is chosen, even though Follow the phone is selected
+
+**MUST** go straight to the fixed place, when one is chosen, if location permission is refused.
+
+**MUST** ask for approximate location only, never precise.
+
+**MUST** round coordinates to two decimal places, about a kilometre, before sending them to Open-Meteo.
+
+**MUST** show a fixed place under the name it was chosen by. For the phone's location, **MUST** use the locality, then the sub administrative area, then the administrative area, whichever is named first.
+
+## 7.9 Widget look and size limits
+
+| Limit | Value |
+|---|---|
+| Tall | at least 150 dp high and under 300 dp wide |
+| Wide | otherwise, at least 240 dp wide |
+| Small | anything else |
+| Smallest size | 130 by 40 dp |
+| Size when first placed | 4 by 1 cells |
+| Time and temperature text | 24 to 72 dp |
+| Date, place name and am or pm text | at least 11 dp |
+| Corner radius | 0 to 32 dp, 16 by default |
+| Background | black at 0 percent opacity by default |
+| Text colour | white by default |
+
+**MUST** hide the date when it would leave less than the smallest time text.
+
+**MUST** keep the punctuation the phone's locale gives the date, such as a comma after the weekday (CWD34).
+
+**MUST** hide the weather side until there is weather to show, and when its place name, icon and temperature are all switched off.
+
+**MUST** draw the weather icon in the text colour (CWD23).
+
+**MUST** show temperatures as whole degrees with a degree sign and no unit letter, and speak them with the unit.
+
+**MUST** show an unknown weather icon for a weather code the provider does not document, never a guess.
+
+## 7.10 Limits on what comes in
+
+| Input | Limit |
+|---|---|
+| A reply from Open-Meteo | 64 KiB, refused beyond that |
+| Waiting for Open-Meteo | 15 seconds to connect, 15 seconds to read |
+| Place search text | 2 to 80 characters |
+| Place search results | 10 |
+| Place name | 40 characters |
+
+**MUST** require and range check every field used from a reply, and treat a reply that fails as a failed refresh that keeps the last good weather. Unknown fields are tolerated and counted (CWD19, deviation D2).
+
+**MUST** read stored settings defensively: a number out of bounds is brought inside them, and anything unreadable becomes the default.
+
+## 7.11 What stays on the phone
+
+**MUST NOT** back up any app storage to the cloud or copy it in a device transfer.
+
+**MUST** delete a widget's settings when the widget is removed.
+
+**MUST** let other apps reach only the home screen icon's screen, the settings screen and the widget itself, because the home screen app needs them.
+
+## 7.12 Releases
+
+Replaces never published in 1.1. The signing rules in 2.6 stand.
+
+**MUST** publish each release on GitHub with its APK attached, named `thymian-` followed by the version and `.apk`, and its changelog section as the release notes.
+
+**MUST NOT** publish to an app store.
+
+**MUST** sign every release with the same certificate, so that a newer release installs over an older one and keeps every widget's settings.
+
+**MUST** build a release only from `main` exactly as pushed, with every check passing.
+
+**MUST** keep the steps for installing on a phone in the README.
+
+## 7.13 Checks
+
+Extends 2.6.
+
+**MUST** run the same checks, from the same script, before a commit, before a push and in the workflow.
+
+**MUST** check every tracked text file for em dashes, en dashes and hyphen runs (CWD17), not em dashes alone.
+
+**MUST** check the form of commit messages before a commit, before a push and in the workflow.
+
+## 7.14 Known limits
+
+These are accepted, and are not bugs:
+
+- After the phone force stops the app, the widget shows its first layout, with no weather and no touch actions, until the app next runs.
+- The home screen app may round the widget's corners more than the setting asks for.
+- Location is approximate, so the place name can be a neighbouring area.
 
 # Appendix A: Unverified values and claims
 
