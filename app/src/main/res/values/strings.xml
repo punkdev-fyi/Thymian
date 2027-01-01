@@ -5,6 +5,7 @@
     <string name="settings_title">Widget settings</string>
     <!-- The home screen icon's screen, shown when no widget is placed yet. -->
     <string name="front_door_explanation">Thymian is a home screen widget. To add it, long press an empty part of the home screen, choose Widgets and find Thymian, or tap the button below. Once it is placed, this icon opens its settings.</string>
+    <string name="front_door_explanation_by_hand">Thymian is a home screen widget. To add it, long press an empty part of the home screen, choose Widgets and find Thymian. Once it is placed, this icon opens its settings.</string>
     <!-- The app the weather tap may open as well as refreshing. -->
     <string name="chosen_app_chosen">%1$s: %2$s</string>
     <string name="chosen_app_none_chosen">None chosen</string>

@@ -760,6 +760,38 @@ only afterwards. An app cannot remove a widget from the home screen.
 
 **MUST**, when a widget is added from the button in 7.1 and its settings are left without saving, leave the widget in place with the default settings. It is removed like any other widget. Until its settings are saved it starts no weather schedule of its own.
 
+## 8.9 Nothing overlaps in the wide layout
+
+Makes the rule in 1.3 exact for the Wide size (2.4, 7.9). 1 January 2027. A long
+place name could be drawn over the time.
+
+**MUST** give the time and date the width they need, and the weather only what is left.
+
+**MUST** show the place name on one line, cut short with an ellipsis when it does not fit. TalkBack still reads all of it.
+
+**MUST** shrink the weather icon and temperature together, to no less than 24 dp, when the temperature, icon and stale indicator do not fit beside the time at their usual size.
+
+## 8.10 The preview is a picture
+
+Extends 7.7. 1 January 2027. A touch on the preview opened the clock app or
+refreshed the weather, as on the widget itself.
+
+**MUST NOT** act on a touch on the preview.
+
+## 8.11 Unsaved choices
+
+Extends 7.7. 1 January 2027. Turning the phone rebuilt the settings screen from
+what was stored, and lost every change not yet saved.
+
+**MUST** keep unsaved choices, the widget's settings and the location alike, when the phone is turned or the system rebuilds the screen. They are still stored only when Save is touched.
+
+## 8.12 Adding a widget where there is no button
+
+Extends 7.1. 1 January 2027. The explanation said to tap a button that was left
+out.
+
+**MUST** mention the button in the explanation only where the button is shown.
+
 # Appendix A: Unverified values and claims
 
 | Claim | Settled by |

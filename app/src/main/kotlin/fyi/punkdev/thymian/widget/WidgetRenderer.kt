@@ -15,7 +15,6 @@ import fyi.punkdev.thymian.domain.settings.WidgetAppearance
 import fyi.punkdev.thymian.domain.settings.WidgetSettings
 import fyi.punkdev.thymian.domain.sizing.SizeBucket
 import fyi.punkdev.thymian.domain.sizing.SizeLayoutPolicy
-import fyi.punkdev.thymian.domain.sizing.WeatherBlockSizing
 import fyi.punkdev.thymian.domain.sizing.WidgetSize
 import fyi.punkdev.thymian.domain.tap.ClockTapTarget
 import fyi.punkdev.thymian.domain.tap.WeatherTapAction
@@ -60,6 +59,7 @@ object WidgetRenderer {
         widgetState: WidgetState,
         locale: Locale,
         size: WidgetSize,
+        respondsToTouch: Boolean = true,
     ): RemoteViews {
         val sizeLayout = SizeLayoutPolicy.layoutFor(size)
         val remoteViews = RemoteViews(context.packageName, layoutFor(sizeLayout.bucket))
@@ -68,13 +68,13 @@ object WidgetRenderer {
         remoteViews.setClockFormats(R.id.clock_suffix, clockFormats.suffix)
         remoteViews.setClockFormats(R.id.clock_date, clockFormats.date)
         remoteViews.applyAppearance(WidgetAppearance.from(widgetState.settings))
-        remoteViews.applyTapTargets(context, widgetState.settings)
+        if (respondsToTouch) remoteViews.applyTapTargets(context, widgetState.settings)
         remoteViews.setTextViewTextSize(R.id.clock_digits, TypedValue.COMPLEX_UNIT_DIP, sizeLayout.clock.digitsDp.toFloat())
         remoteViews.setTextViewTextSize(R.id.clock_date, TypedValue.COMPLEX_UNIT_DIP, sizeLayout.clock.dateDp.toFloat())
         remoteViews.setTextViewTextSize(R.id.clock_suffix, TypedValue.COMPLEX_UNIT_DIP, sizeLayout.clock.suffixDp.toFloat())
         val dateShown = widgetState.settings[SettingDeclarations.SHOW_DATE] && sizeLayout.clock.dateFits
         remoteViews.setViewVisibility(R.id.clock_date, if (dateShown) View.VISIBLE else View.GONE)
-        sizeLayout.weather?.let { weatherSizing -> remoteViews.applyWeather(context, widgetState, weatherSizing) }
+        if (sizeLayout.weather != null) remoteViews.applyWeather(context, widgetState, size)
         return remoteViews
     }
 
@@ -86,7 +86,7 @@ object WidgetRenderer {
     private fun RemoteViews.applyWeather(
         context: Context,
         widgetState: WidgetState,
-        weatherSizing: WeatherBlockSizing,
+        size: WidgetSize,
     ) {
         val snapshot: WeatherSnapshot? = widgetState.weather
         val settings = widgetState.settings
@@ -100,24 +100,28 @@ object WidgetRenderer {
         }
         setViewVisibility(R.id.weather_block, View.VISIBLE)
 
+        val weather = snapshot.currentWeather
+        val unit = settings[SettingDeclarations.TEMPERATURE_UNIT]
+        val temperatureText = TemperatureFormat.format(weather.temperatureCelsius, unit)
+        // Decided at render time; every refresh attempt, failed or not, re-renders, so the symbol appears
+        // with the first attempt after the threshold (specification 1.3).
+        val stale = Staleness.isStale(snapshot.fetchedAt, Instant.now())
+        val weatherSizing =
+            SizeLayoutPolicy.weatherFor(size, if (temperatureShown) temperatureText else "", iconShown, stale) ?: return
+
         setViewVisibility(R.id.weather_place, visibleWhen(placeShown))
         setTextViewText(R.id.weather_place, placeName.orEmpty())
         setTextViewTextSize(R.id.weather_place, TypedValue.COMPLEX_UNIT_DIP, weatherSizing.placeDp.toFloat())
 
-        val weather = snapshot.currentWeather
         setViewVisibility(R.id.weather_icon, visibleWhen(iconShown))
         setImageViewResource(R.id.weather_icon, WeatherIconDrawables.forIconName(weather.condition.iconName(weather.isDay)))
         setInt(R.id.weather_icon, "setColorFilter", WidgetAppearance.from(settings).textArgb)
         setViewLayoutWidth(R.id.weather_icon, weatherSizing.iconDp.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
         setViewLayoutHeight(R.id.weather_icon, weatherSizing.iconDp.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
 
-        val unit = settings[SettingDeclarations.TEMPERATURE_UNIT]
         setViewVisibility(R.id.weather_temperature, visibleWhen(temperatureShown))
-        setTextViewText(R.id.weather_temperature, TemperatureFormat.format(weather.temperatureCelsius, unit))
+        setTextViewText(R.id.weather_temperature, temperatureText)
         setTextViewTextSize(R.id.weather_temperature, TypedValue.COMPLEX_UNIT_DIP, weatherSizing.temperatureDp.toFloat())
-        // Decided at render time; every refresh attempt, failed or not, re-renders, so the symbol appears
-        // with the first attempt after the threshold (specification 1.3).
-        val stale = Staleness.isStale(snapshot.fetchedAt, Instant.now())
         setViewVisibility(R.id.weather_stale, visibleWhen(stale))
         setInt(R.id.weather_stale, "setColorFilter", WidgetAppearance.from(settings).textArgb)
         // The icon is not read on its own, so the temperature carries the condition (specification 1.4).

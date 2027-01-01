@@ -52,4 +52,14 @@ class FrontDoorActivityTest {
             addWidgetView.findViewById<Button>(R.id.front_door_add_widget).text.toString(),
         )
     }
+
+    @Test
+    fun `the explanation mentions the button only where there is one`() {
+        val withButton = context.getString(FrontDoorActivity.explanationFor(canAddFromHere = true))
+        val withoutButton = context.getString(FrontDoorActivity.explanationFor(canAddFromHere = false))
+
+        assertTrue(withButton, "tap the button below" in withButton)
+        assertFalse(withoutButton, "button" in withoutButton)
+        assertTrue(withoutButton, "choose Widgets and find Thymian" in withoutButton)
+    }
 }

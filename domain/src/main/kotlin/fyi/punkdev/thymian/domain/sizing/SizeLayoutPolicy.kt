@@ -67,6 +67,14 @@ object SizeLayoutPolicy {
     private const val DATE_TO_DIGITS = 0.27f
     private const val SUFFIX_TO_DIGITS = 0.31f
 
+    // As drawn in clock_block.xml and weather_block.xml: the gap before am or pm, and the stale symbol with its margin.
+    private const val SUFFIX_GAP_DP = 4f
+    private const val STALE_SYMBOL_WIDTH_DP = 20f
+
+    // Widths as a share of the text size, a little over the light sans serif's own.
+    private const val DIGIT_WIDTH = 0.57
+    private const val SIGN_WIDTH = 0.42
+
     private const val MINIMUM_DIGITS_DP = 24
     private const val MAXIMUM_DIGITS_DP = 72
     private const val MINIMUM_SMALL_TEXT_DP = 11
@@ -95,6 +103,31 @@ object SizeLayoutPolicy {
                 }
             }
         return SizeLayout(bucket, clock, weather)
+    }
+
+    /**
+     * The weather sizes for what it is about to show. Side by side, a long temperature
+     * with the stale symbol can need more than the clock leaves, so the icon and the
+     * temperature shrink together until they fit (specification 8.9).
+     */
+    fun weatherFor(
+        size: WidgetSize,
+        temperatureText: String,
+        iconShown: Boolean,
+        staleShown: Boolean,
+    ): WeatherBlockSizing? {
+        val layout = layoutFor(size)
+        val weather = layout.weather ?: return null
+        if (layout.bucket != SizeBucket.WIDE) return weather
+        val clockWidth = layout.clock.digitsDp * CLOCK_WIDTH_PER_DIGIT_SIZE + SUFFIX_GAP_DP
+        val staleWidth = if (staleShown) STALE_SYMBOL_WIDTH_DP else 0f
+        val availableWidth = size.widthDp - HORIZONTAL_PADDING_DP - clockWidth - staleWidth
+        val textWidth =
+            temperatureText.sumOf { character -> if (character.isDigit()) DIGIT_WIDTH else SIGN_WIDTH }.toFloat()
+        val widthPerDigitSize = textWidth + if (iconShown) 1f else 0f
+        val fittingDp = floor(availableWidth / widthPerDigitSize).toInt().coerceAtLeast(MINIMUM_DIGITS_DP)
+        if (fittingDp >= weather.temperatureDp) return weather
+        return weather.copy(temperatureDp = fittingDp, iconDp = fittingDp)
     }
 
     private fun tallWeatherSizingFor(

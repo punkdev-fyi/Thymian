@@ -17,7 +17,9 @@
         android:id="@+id/weather_place"
         style="@style/WidgetText.Date"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1" />
 
     <!--
         Not a compound drawable, as lint suggests: the icon is sized with the widget
@@ -52,6 +54,7 @@
             android:id="@+id/weather_temperature"
             style="@style/WidgetText.Digits"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:maxLines="1" />
     </LinearLayout>
 </LinearLayout>

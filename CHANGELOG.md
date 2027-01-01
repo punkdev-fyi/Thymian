@@ -19,6 +19,14 @@ tag also names the gates cleared at that commit.
   settings. Before, it could stay on the screen offering to add one.
 - An app chosen to open from a touch is no longer forgotten when its package
   name is longer than 64 characters.
+- A long place name no longer runs over the time in the wide layout. It is cut
+  short with an ellipsis, and the weather shrinks a little when it needs to.
+- Touching the preview on the settings screen no longer opens an app or
+  refreshes the weather.
+- Turning the phone while changing settings no longer loses changes that have
+  not been saved.
+- The screen for adding a widget no longer mentions a button on phones where
+  the button is not shown.
 - With the temperature hidden, TalkBack now reads the place, the weather
   condition and whether the weather is out of date. Before, it read only the
   place.

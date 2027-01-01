@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowInsets
+import android.widget.TextView
 import fyi.punkdev.thymian.R
 import fyi.punkdev.thymian.domain.frontdoor.FrontDoorDestination
 import fyi.punkdev.thymian.settings.WidgetSettingsActivity
@@ -57,7 +58,9 @@ class FrontDoorActivity : Activity() {
         setContentView(R.layout.activity_front_door)
         keepClearOfSystemBars(findViewById(R.id.front_door_scroll))
         val addWidgetButton = findViewById<View>(R.id.front_door_add_widget)
-        if (appWidgetManager.isRequestPinAppWidgetSupported) {
+        val canAddFromHere = appWidgetManager.isRequestPinAppWidgetSupported
+        findViewById<TextView>(R.id.front_door_explanation).setText(explanationFor(canAddFromHere))
+        if (canAddFromHere) {
             addWidgetButton.setOnClickListener {
                 val requestAccepted =
                     appWidgetManager.requestPinAppWidget(
@@ -83,6 +86,10 @@ class FrontDoorActivity : Activity() {
 
     companion object {
         private const val LOG_TAG = "Thymian"
+
+        /** The add screen's text, which mentions the button only where the home screen app supports it (specification 8.12). */
+        fun explanationFor(canAddFromHere: Boolean): Int =
+            if (canAddFromHere) R.string.front_door_explanation else R.string.front_door_explanation_by_hand
 
         /** The screen [destination] leads to, started within the front door's own task. */
         fun intentFor(

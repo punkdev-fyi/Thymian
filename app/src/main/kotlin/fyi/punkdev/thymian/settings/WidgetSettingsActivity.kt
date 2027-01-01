@@ -23,6 +23,8 @@ import fyi.punkdev.thymian.R
 import fyi.punkdev.thymian.composition.CompositionRoot
 import fyi.punkdev.thymian.domain.WidgetState
 import fyi.punkdev.thymian.domain.background.BackgroundDataNotice
+import fyi.punkdev.thymian.domain.location.KeyValueLocationPreferenceStore
+import fyi.punkdev.thymian.domain.settings.KeyValueWidgetSettingsStore
 import fyi.punkdev.thymian.domain.settings.WidgetSettings
 import fyi.punkdev.thymian.domain.settings.WidgetSettingsStore
 import fyi.punkdev.thymian.domain.weather.RefreshTrigger
@@ -62,7 +64,8 @@ class WidgetSettingsActivity : Activity() {
         setContentView(R.layout.activity_widget_settings)
         keepClearOfSystemBars(findViewById(R.id.settings_scroll))
         settingsStore = CompositionRoot.widgetSettingsStore(this)
-        currentSettings = settingsStore.load(appWidgetId)
+        val unsavedChoices = savedInstanceState?.getBundle(UNSAVED_CHOICES_KEY)?.let { kept -> BundleKeyValueStore(kept) }
+        currentSettings = (unsavedChoices?.let { kept -> KeyValueWidgetSettingsStore(kept) } ?: settingsStore).load(appWidgetId)
         previewContainer = findViewById(R.id.settings_preview)
 
         findViewById<TextView>(R.id.settings_attribution).apply {
@@ -72,7 +75,9 @@ class WidgetSettingsActivity : Activity() {
         locationSection =
             LocationSettingsSection(
                 context = this,
-                initialPreference = CompositionRoot.locationPreference(this),
+                initialPreference =
+                    unsavedChoices?.let { kept -> KeyValueLocationPreferenceStore(kept).load() }
+                        ?: CompositionRoot.locationPreference(this),
                 placeSearch = CompositionRoot.placeSearch(this),
                 backgroundExecutor = searchExecutor,
                 mainExecutor = mainExecutor,
@@ -92,6 +97,18 @@ class WidgetSettingsActivity : Activity() {
         }.build(currentSettings).forEach { control -> controlsContainer.addView(control) }
         findViewById<View>(R.id.settings_save).setOnClickListener { saveAndFinish() }
         refreshPreview()
+    }
+
+    /** Keeps choices not yet saved while the screen is rebuilt, such as on rotation (specification 8.11). */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // Opened without a widget, the screen finishes before there is anything to keep.
+        if (!::locationSection.isInitialized) return
+        val unsavedChoices = Bundle()
+        val unsavedStore = BundleKeyValueStore(unsavedChoices)
+        KeyValueWidgetSettingsStore(unsavedStore).save(appWidgetId, currentSettings)
+        KeyValueLocationPreferenceStore(unsavedStore).save(locationSection.preference())
+        outState.putBundle(UNSAVED_CHOICES_KEY, unsavedChoices)
     }
 
     private fun showBackgroundDataNotice(shouldShow: Boolean) {
@@ -162,9 +179,10 @@ class WidgetSettingsActivity : Activity() {
 
     private fun refreshPreview() {
         // The preview shows the widget at its first reported size, so its layout and text sizes match.
+        // It is a picture only: a touch must not open an app or refresh (specification 8.10).
         val previewState = currentWidgetState()
         val previewSize = previewState.sizes.firstOrNull() ?: WidgetRenderer.DEFAULT_SIZE
-        val previewViews = WidgetRenderer.renderForSize(this, previewState, currentLocale(), previewSize)
+        val previewViews = WidgetRenderer.renderForSize(this, previewState, currentLocale(), previewSize, respondsToTouch = false)
         previewContainer.removeAllViews()
         previewContainer.addView(previewViews.apply(this, previewContainer))
     }
@@ -200,5 +218,6 @@ class WidgetSettingsActivity : Activity() {
     private companion object {
         const val LOG_TAG = "Thymian"
         const val LOCATION_PERMISSION_REQUEST = 1
+        const val UNSAVED_CHOICES_KEY = "unsaved_choices"
     }
 }

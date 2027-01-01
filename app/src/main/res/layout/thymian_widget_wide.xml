@@ -1,26 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Wide, the reference layout: clock block at the start, weather block at the end
-    (specification 1.2 and 2.4). Padding as in thymian_widget_small.xml.
+    (specification 1.2 and 2.4). The clock takes the width it needs and the weather
+    gets the rest, so the two cannot overlap (specification 8.9). The weather sits
+    in a frame so that the gap between them belongs to neither side's touch area.
+    Padding as in thymian_widget_small.xml.
 -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/transparent"
+    android:baselineAligned="false"
     android:clipToOutline="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
     android:paddingHorizontal="16dp"
     android:paddingVertical="4dp">
 
     <include
         layout="@layout/clock_block"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="start|center_vertical" />
+        android:layout_height="wrap_content" />
 
-    <include
-        layout="@layout/weather_block"
-        android:layout_width="wrap_content"
+    <FrameLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_gravity="end|center_vertical" />
-</FrameLayout>
+        android:layout_weight="1">
+
+        <include
+            layout="@layout/weather_block"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end" />
+    </FrameLayout>
+</LinearLayout>
