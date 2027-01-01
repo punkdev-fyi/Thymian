@@ -6,10 +6,12 @@ A transparent clock and weather home screen widget for Android, styled after
 the HyperOS Weather and Clock widget before a system update took its
 transparency away. Customisable, with weather from Open-Meteo.
 
-![The widget on a phone's home screen: the date and a large 10:24 on the left, Thymeford with a sun and 21 degrees on the right, and the wallpaper's sun and mountains showing straight through behind them](docs/images/widget.png)
+<p align="center">
+<img src="docs/images/widget.png" alt="The widget on a phone's home screen: the date and a large 10:24 on the left, Thymeford with a sun and 21 degrees on the right, and the wallpaper's sun and mountains showing straight through behind them">
+</p>
 
-*The widget is Thymian's own, with its default look. The phone and its home screen
-are drawn, and the time, place and weather are invented.*
+<p align="center"><em>The widget is Thymian's own, with its default look. The phone and its home screen
+are drawn, and the time, place and weather are invented.</em></p>
 
 ## Install
 
