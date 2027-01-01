@@ -126,6 +126,11 @@ object WidgetRenderer {
             R.id.weather_temperature,
             "${weather.condition.description}, ${TemperatureFormat.spoken(weather.temperatureCelsius, unit)}$staleSuffix",
         )
+        // With the temperature hidden nothing would carry the condition, so the block speaks for what it shows
+        // (specification 8.1). Null otherwise, because a described block would silence the views inside it.
+        val shownWithoutTemperature =
+            listOfNotNull(placeName.takeIf { placeShown }, weather.condition.description.takeIf { iconShown }).joinToString(", ")
+        setContentDescription(R.id.weather_block, if (temperatureShown) null else "$shownWithoutTemperature$staleSuffix")
     }
 
     /**

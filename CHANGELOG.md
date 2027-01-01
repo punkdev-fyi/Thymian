@@ -7,6 +7,12 @@ tag also names the gates cleared at that commit.
 
 ## [Unreleased]
 
+### Fixed
+
+- With the temperature hidden, TalkBack now reads the place, the weather
+  condition and whether the weather is out of date. Before, it read only the
+  place.
+
 ## [1.0.4] - 2026-11-24
 
 Tagged `v1.0.4` at commit 55d4581. Release APK `thymian-1.0.4.apk`, SHA-256

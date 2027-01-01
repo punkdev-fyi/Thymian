@@ -19,7 +19,8 @@ follows CWD3, and the decision record is completed.
 
 Revision of 1 January 2027, adding Part 7: the behaviour, screens, limits and
 rules settled or changed from 22 November 2026 up to release 1.0.4. Each line
-that Part 7 replaces carries a dated note where it stands.
+that Part 7 replaces carries a dated note where it stands. Part 8, of the same
+date, holds the changes made after release 1.0.4.
 
 ## Governing standard
 
@@ -677,6 +678,15 @@ These are accepted, and are not bugs:
 - After the phone force stops the app, the widget shows its first layout, with no weather and no touch actions, until the app next runs.
 - The home screen app may round the widget's corners more than the setting asks for.
 - Location is approximate, so the place name can be a neighbouring area.
+
+# Part 8: Changes after release 1.0.4
+
+## 8.1 Weather read aloud without the temperature
+
+Extends 1.4. 1 January 2027. The condition was spoken only as part of the
+temperature, so hiding the temperature silenced it.
+
+**MUST**, with the temperature hidden, have TalkBack read the place name and the condition, each when it is shown, and that the weather is out of date when it is.
 
 # Appendix A: Unverified values and claims
 

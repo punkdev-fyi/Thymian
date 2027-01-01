@@ -104,4 +104,37 @@ class WidgetRendererWeatherTest {
     fun `the small layout shows no weather even when there is some`() {
         assertNull(applyWith(size = WidgetSize(130f, 94f)).findViewById(R.id.weather_block))
     }
+
+    private fun blockDescriptionWith(
+        settings: WidgetSettings,
+        weather: WeatherSnapshot = snapshot,
+    ): String? =
+        applyWith(settings = settings, weather = weather)
+            .findViewById<View>(R.id.weather_block)
+            .contentDescription
+            ?.toString()
+
+    @Test
+    fun `with the temperature hidden talkback still hears the place and the condition`() {
+        val settings = WidgetSettings.defaults().with(SettingDeclarations.SHOW_TEMPERATURE, false)
+
+        assertEquals("Berlin, Partly cloudy", blockDescriptionWith(settings))
+        assertEquals(
+            "Partly cloudy",
+            blockDescriptionWith(settings.with(SettingDeclarations.SHOW_PLACE_NAME, false)),
+        )
+    }
+
+    @Test
+    fun `with the temperature hidden talkback still hears that the weather is stale`() {
+        val settings = WidgetSettings.defaults().with(SettingDeclarations.SHOW_TEMPERATURE, false)
+        val staleWeather = snapshot.copy(fetchedAt = Instant.now().minusSeconds(75 * 60))
+
+        assertEquals("Berlin, Partly cloudy, last updated over an hour ago", blockDescriptionWith(settings, staleWeather))
+    }
+
+    @Test
+    fun `with the temperature shown the views speak for themselves`() {
+        assertNull(blockDescriptionWith(WidgetSettings.defaults()))
+    }
 }

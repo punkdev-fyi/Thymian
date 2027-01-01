@@ -1473,7 +1473,8 @@ Each was found by reading and has not been reproduced on a phone:
    decorative and its condition is spoken as part of the temperature, so with
    Show temperature off and Show weather icon on, neither the condition nor the
    stale state is read. Likely fix: give the icon the description whenever the
-   temperature is hidden.
+   temperature is hidden. (Fixed 1 January 2027, specification 8.1: the weather
+   block is described instead, so the icon stays decorative.)
 2. **Last known location without background access.** Specification 1.3 requires
    the last known location as a fallback, including when background access is
    refused. Thymian asks the phone for it and keeps no copy of its own. The
