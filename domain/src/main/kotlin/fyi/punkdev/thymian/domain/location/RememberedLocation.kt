@@ -37,7 +37,9 @@ class KeyValueRememberedLocationStore(
         )
     }
 
-    override fun forget() = keyValueStore.removeAll(setOf(SCHEMA_VERSION_KEY, LATITUDE_KEY, LONGITUDE_KEY))
+    // The remembered place name says where the phone was as well, so both go together.
+    override fun forget() =
+        keyValueStore.removeAll(setOf(SCHEMA_VERSION_KEY, LATITUDE_KEY, LONGITUDE_KEY) + RememberingPlaceNameSource.STORED_KEYS)
 
     private fun Map<String, String>.degreesAt(storedKey: String): Double? =
         this[storedKey]?.takeIf { storedText -> storedText.length <= MAXIMUM_NUMBER_LENGTH }?.toDoubleOrNull()

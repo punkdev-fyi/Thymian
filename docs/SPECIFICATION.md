@@ -792,6 +792,17 @@ out.
 
 **MUST** mention the button in the explanation only where the button is shown.
 
+## 8.13 Place name when it cannot be found
+
+Extends 7.8. 1 January 2027. A failed lookup removed the place name from the
+widget, even where the phone had not moved.
+
+**MUST** keep showing the last name found when a lookup finds none and the phone is still in the same place: its rounded latitude and longitude (7.8) are each within 0.01 of a degree of those the name was found for.
+
+**MUST NOT** show that name anywhere else. The widget then shows no place name.
+
+**MUST** forget the name and its rounded location when the remembered location is forgotten (8.2).
+
 # Appendix A: Unverified values and claims
 
 | Claim | Settled by |

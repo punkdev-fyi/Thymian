@@ -13,6 +13,7 @@ import fyi.punkdev.thymian.domain.location.LocationPreference
 import fyi.punkdev.thymian.domain.location.LocationPreferenceStore
 import fyi.punkdev.thymian.domain.location.LocationResolver
 import fyi.punkdev.thymian.domain.location.PlaceSearch
+import fyi.punkdev.thymian.domain.location.RememberingPlaceNameSource
 import fyi.punkdev.thymian.domain.settings.KeyValueWidgetSettingsStore
 import fyi.punkdev.thymian.domain.settings.WidgetSettingsStore
 import fyi.punkdev.thymian.domain.weather.KeyValueRefreshAttemptStore
@@ -82,7 +83,11 @@ object CompositionRoot {
                     systemClock,
                 ),
             weatherSource = HttpWeatherSource(),
-            placeNameSource = GeocoderPlaceNameSource(applicationContext, applicationContext.resources.configuration.locales[0]),
+            placeNameSource =
+                RememberingPlaceNameSource(
+                    GeocoderPlaceNameSource(applicationContext, applicationContext.resources.configuration.locales[0]),
+                    SharedPreferencesKeyValueStore(applicationContext, LOCATION_PREFERENCES_NAME),
+                ),
             snapshotStore = weatherSnapshotStore(applicationContext),
             timeSource = systemClock,
         )

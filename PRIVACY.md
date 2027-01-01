@@ -43,6 +43,9 @@ tracking or advertising (specification 1.4).
   can refresh when the phone gives no location and show something when a
   refresh fails. Each new one replaces the last. The location is also deleted at
   the next refresh that finds location permission refused.
+- The last place name found for the phone stays with its rounded location, so
+  the name can still be shown when looking it up fails. Each new one replaces the
+  last, and both are deleted together with the last location.
 - A fixed place stays, with its name and coordinates, until another is chosen.
 - The newest 60 diagnostics events stay, and older ones are dropped.
 - All of it is deleted when the app is uninstalled. Removing the last widget

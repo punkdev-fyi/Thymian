@@ -27,6 +27,8 @@ tag also names the gates cleared at that commit.
   not been saved.
 - The screen for adding a widget no longer mentions a button on phones where
   the button is not shown.
+- The place name no longer disappears when looking it up fails and the phone has
+  not moved.
 - With the temperature hidden, TalkBack now reads the place, the weather
   condition and whether the weather is out of date. Before, it read only the
   place.
