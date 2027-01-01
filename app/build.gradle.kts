@@ -51,6 +51,19 @@ android {
         // would pass one day and fail the next; versions are pinned in the catalogue.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
     }
+
+    testOptions {
+        unitTests.all { unitTest ->
+            unitTest.useJUnitPlatform()
+            // ThymeThemeTest reads the file itself, so it is an input: without this Gradle
+            // would call the tests up to date after a hand edit and skip them.
+            unitTest.inputs.dir(layout.projectDirectory.dir("src/main/res/values"))
+            unitTest.testLogging {
+                events("failed")
+                exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+            }
+        }
+    }
 }
 
 kotlin {
@@ -63,6 +76,10 @@ dependencies {
     implementation(project(":domain"))
     // Background refresh (docs/DEPENDENCIES.md).
     implementation(libs.androidx.work.runtime)
+
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     // On device tests for what only Android can answer, such as locale date patterns and RemoteViews.
     androidTestImplementation(libs.androidx.test.core)

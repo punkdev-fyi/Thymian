@@ -63,7 +63,8 @@ releases on Google Maven, 22 November 2026.
 | Material | Source | Licence | Notes |
 |---|---|---|---|
 | Weather icons | Meteocons 3.0.0-next.10, `@meteocons/svg-static`, monochrome style; 23 icons vendored verbatim in `third_party/meteocons/` with per file digests in its PROVENANCE.md | MIT, Copyright (c) 2020-present Bas Milius | Converted to `app/src/main/res/drawable/weather_*.xml` by the icon conversion tool below (CWD22, CWD23, CWD24) |
-| App and widget icon | Thyme `internal/render/appicon.go` and `internal/theme/theme.go` at commit 01823cb9e7a296d501131b3958fae30871fc4b8c | MIT, Copyright (c) 2026 TheScottBot | Geometry and colours redrawn as an Android vector drawable (CWD33); no file copied |
+| App and widget icon | Thyme `internal/render/appicon.go` at commit 01823cb9e7a296d501131b3958fae30871fc4b8c | MIT, Copyright (c) 2026 TheScottBot | Geometry redrawn as an Android vector drawable (CWD33); no file copied. Its colours came from `internal/theme/theme.go` at the same commit until 1 January 2027, and now come from the theme below |
+| Thyme theme colours | https://github.com/punkdev-fyi/thyme-theme, release v1.1.0, commit 56a8dbb95de7bfa67195be43ca6b0933a52f58b9; `thyme.xml`, SHA-256 `d30d7e0b9ccd392820b4eadefe5bbce4b20e9e97cc9a53ac77620f3048115f00`, read on 1 January 2027 | MIT, Copyright (c) 2027 TheScottBot | Copied unchanged to `app/src/main/res/values/thyme.xml` (specification 8.19). `ThymeThemeTest` holds it to that digest, and `app/lint.xml` exempts it from the unused resource check. To update, replace the file, the digest in the test, this row and the version in the specification together |
 
 ## Build and test tools
 

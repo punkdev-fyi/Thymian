@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- The Thyme theme is kept whole and unchanged, so it holds values Thymian does not use (specification 8.19). -->
+    <issue id="UnusedResources">
+        <ignore path="src/main/res/values/thyme.xml" />
+    </issue>
+</lint>

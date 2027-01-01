@@ -12,6 +12,7 @@ repository root.
 | The git hooks | `sh .githooks/tests/test-hooks.sh` | The `pre-push` hook and CI | Each message and push rule, against planted violations |
 | Commit messages since the rules began | `sh .githooks/check-history.sh HEAD` | The `pre-push` hook, on new commits, and CI | The form of every message after `eb8664b` |
 | Domain unit tests | `./gradlew :domain:test` | Mac and CI, JVM only | Domain rules; the import boundary that keeps Android out of `domain` |
+| App unit tests | `./gradlew :app:testDebugUnitTest` | Mac and CI, JVM only | The Thyme theme file is the one its release published; the Thyme pink swatch is its primary text colour |
 | Typography scanner tests | `./gradlew :typography-check:test` | Mac and CI, JVM only | Each typography rule and exemption, against planted violations |
 | Typography check | `./gradlew :typography-check:checkTypography` | Mac and CI | Every tracked and untracked file except the explicit list in `config/typography-excluded-paths.txt`; also on device test names with characters dex cannot hold, since CI never dexes on device tests |
 | ktlint | `./gradlew ktlintCheck` | Mac and CI | Kotlin sources and build scripts, official Kotlin style |
@@ -42,6 +43,8 @@ before it is trusted.
 | Place search mutation test | With the coordinate check removed from the place search parser it failed, 22 November 2026 |
 | Weather icon conversion | A one dp change planted in a committed drawable was not caught at first because Gradle called the tests up to date; the drawables, lookup and SVGs were declared as test inputs, and the planted change then failed the test, 22 November 2026 |
 | The git hooks | Seven faults planted one at a time in copies of the hooks, 1 January 2027: pushing over commits not fetched, deleting `main`, failing hook tests at a push, a missing `build.sh`, a vendor address, a robot mark and an AI assisted line. Six had gone unnoticed, and deleting `main` was refused only by another rule. Cases were added, and each fault then failed the tests |
+| Thyme theme file and swatch | Both failed before the file was added. Then one digit changed in an unused colour failed the digest test, and the swatch changed by one failed the swatch test, 1 January 2027 |
+| Unused resources, with the theme file exempt | An unused colour planted in another file was still reported, 1 January 2027 |
 | On device tests | Failed first because nothing they call existed; then the en-GB date test failed on real locale data (below), 22 November 2026 |
 
 ## On device tests on the Pixel

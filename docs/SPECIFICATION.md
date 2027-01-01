@@ -181,7 +181,7 @@ Appendix B describes the reference in more detail.
 
 ### App icon
 
-**MUST** use the Thyme app icon (https://github.com/punkdev-fyi/Thyme) as the app and widget icon (CWD33).
+**MUST** use the Thyme app icon (https://github.com/punkdev-fyi/Thyme) as the app and widget icon (CWD33). (Where its colours come from: 8.19.)
 
 ## 1.4 Non-functional requirements
 
@@ -577,7 +577,7 @@ a refresh and nothing recorded why.
 
 **MUST** show the battery guidance (D12) on Xiaomi, Redmi and POCO phones only, as a section closed by default. It names Autostart and No restrictions, says the names can differ, and opens the app's own page in the system settings. **MUST NOT** state exact HyperOS menu paths while none has been checked.
 
-**MUST** offer each colour as named swatches and as six hex digits, and ignore a typed colour until it is complete.
+**MUST** offer each colour as named swatches and as six hex digits, and ignore a typed colour until it is complete. (The Thyme pink swatch: 8.19.)
 
 **MUST** note under the corner radius that the home screen may round corners further (CWD35).
 
@@ -889,6 +889,29 @@ no entry here:
 The domain layer stays free of Android (2.1), however it is built. Parts 3 and 4,
 the decision record and Appendix A name these details as the record of how
 Thymian was planned and built, not as requirements.
+
+## 8.19 Thyme theme colours
+
+Extends 1.3 and 7.7. 1 January 2027. The theme's colours were copied by hand from
+Thyme's source. They are now published on their own, for every tool that uses
+them, at https://github.com/punkdev-fyi/thyme-theme. Nothing on screen changed.
+
+Thymian uses **version 1.1.0**. That theme's specification requires a tool to
+name its version, so it is named here. Two of its colours are used:
+
+| Theme colour | Value | Where |
+|---|---|---|
+| `thyme_panel_fill` | `#12131c` | Behind the app and widget icon |
+| `thyme_primary_text` | `#f894f8` | The clock face on that icon, and the Thyme pink swatch |
+
+**MUST** keep the theme's published file whole and unchanged, and have a check on every push hold it to the digest of its release. A new version replaces the file, the digest and the version named here together.
+
+**MUST** have a check hold the Thyme pink swatch to `thyme_primary_text`.
+
+**MUST NOT** fetch the theme while the app runs.
+
+The rest of the theme is not applied. The widget's default look stays as in 1.3
+and 7.9, and its settings screen follows the phone.
 
 # Appendix A: Unverified values and claims
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by generate.py from thyme.json. Change that, not this. -->
+<resources>
+    <color name="thyme_panel_fill">#12131c</color>
+    <color name="thyme_primary_text">#f894f8</color>
+    <color name="thyme_secondary_text">#e48be6</color>
+    <color name="thyme_dim_text">#d583d7</color>
+    <color name="thyme_divider_colour">#d599d7</color>
+    <color name="thyme_selection_fill">#f894f8</color>
+    <color name="thyme_selection_text">#12131c</color>
+    <color name="thyme_outline_colour">#f59ef3</color>
+    <color name="thyme_glow_colour">#f59ef3</color>
+    <color name="thyme_muted_outline_colour">#67476d</color>
+    <color name="thyme_muted_primary_text">#68436f</color>
+    <dimen name="thyme_outline_width">1dp</dimen>
+    <dimen name="thyme_divider_width">1dp</dimen>
+    <dimen name="thyme_corner_radius">6.5dp</dimen>
+</resources>

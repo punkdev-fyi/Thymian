@@ -16,12 +16,12 @@
     <path
         android:pathData="M54,34.56 A19.44,19.44 0 1,1 54,73.44 A19.44,19.44 0 1,1 54,34.56 Z"
         android:strokeWidth="5.76"
-        android:strokeColor="@color/thyme_time_text" />
+        android:strokeColor="@color/thyme_primary_text" />
 
     <path
         android:pathData="M54,54 L54,44.64 M54,54 L59.76,54"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="5.76"
-        android:strokeColor="@color/thyme_time_text" />
+        android:strokeColor="@color/thyme_primary_text" />
 </vector>

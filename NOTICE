@@ -7,9 +7,13 @@ docs/DEPENDENCIES.md records build tools and why each is used.
 
 Thyme app icon
   The app and widget icon redraws the clock face of Thyme
-  (https://github.com/punkdev-fyi/Thyme, internal/render/appicon.go and
-  internal/theme/theme.go) as an Android vector drawable.
+  (https://github.com/punkdev-fyi/Thyme, internal/render/appicon.go) as an
+  Android vector drawable.
   Copyright (c) 2026 TheScottBot. MIT License.
+
+Thyme theme colours, version 1.1.0
+  (https://github.com/punkdev-fyi/thyme-theme, thyme.xml), unchanged.
+  Copyright (c) 2027 TheScottBot. MIT License.
 
 Meteocons weather icons by Bas Milius (https://github.com/basmilius/meteocons),
   version 3.0.0-next.10, monochrome style, converted to Android vector drawables.

@@ -2,3 +2,5 @@
 *.sh text eol=lf
 .githooks/** text eol=lf
 gradlew text eol=lf
+# Checked against its release's digest, so its bytes must not change in any checkout.
+app/src/main/res/values/thyme.xml -text
