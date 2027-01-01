@@ -41,7 +41,7 @@ Every push and pull request runs `.github/workflows/ci.yml`, which uploads the
 debug APK as the `thymian-debug-apk` artefact. To download the latest one:
 
 ```bash
-gh run download --repo TheScottBot/Thymian --name thymian-debug-apk
+gh run download --repo punkdev-fyi/Thymian --name thymian-debug-apk
 ```
 
 A debug build from CI is signed with the CI runner's debug key, so it cannot
