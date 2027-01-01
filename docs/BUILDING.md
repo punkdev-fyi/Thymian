@@ -49,6 +49,7 @@ one command. Install it with `brew install mise`, then run `mise trust` here onc
 | `mise run check` | Every check, then the debug app |
 | `mise run hooks` | Turns on the git hooks |
 | `mise run release:build` | Builds and checks the signed app, publishing nothing |
+| `mise run picture` | Makes the README's picture again |
 
 Each task only calls a script. Gradle stays with its wrapper, and the Android SDK with
 Android Studio.
@@ -74,6 +75,20 @@ A debug build from CI is signed with the CI runner's debug key, so it cannot
 install over a build signed on another machine without uninstalling first,
 which deletes widget settings. The Xiaomi only ever receives release builds
 (CWD32).
+
+## The README's picture
+
+This makes `docs/images/widget.png` again, for when the widget's look changes:
+
+```bash
+sh scripts/make-picture.sh
+```
+
+Thymian's own code draws the widget, on a home screen drawn by
+`DrawnHomeScreen.kt`. It needs an emulator image: it uses the emulator that is
+running, or starts the one called `Thymian_API_34`, or the one `THYMIAN_EMULATOR`
+names, and stops it afterwards. It never uses a phone. The same emulator makes
+the same file each time.
 
 ## Release builds
 
@@ -124,7 +139,7 @@ download, which releases serve directly.
 | `domain/` | Pure Kotlin value types and rules, no Android imports |
 | `tools/typography-check/` | The datum 0.8 typography scan, run by `check` |
 | `config/` | The typography check's explicit exclusion list |
-| `scripts/` | `release.sh`, which builds, signs and publishes a release, and the checks of it and of the repository that `build.sh` runs |
+| `scripts/` | `release.sh`, which builds, signs and publishes a release, the checks of it and of the repository that `build.sh` runs, and `make-picture.sh`, which makes the README's picture |
 | `docs/` | Specification, Plan record and evidence, and the project records |
 
 ## Project records

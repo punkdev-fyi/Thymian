@@ -21,3 +21,7 @@ description = "Build the signed app and check it, publishing nothing"
 # It asks for the passwords, so it needs the terminal to itself.
 raw = true
 run = "./scripts/release.sh --build-only"
+
+[tasks.picture]
+description = "Make the README's picture again, on an emulator"
+run = "sh scripts/make-picture.sh"

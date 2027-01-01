@@ -20,7 +20,7 @@ repository root.
 | Typography check | `./gradlew :typography-check:checkTypography` | Mac and CI | Every tracked and untracked file except the explicit list in `config/typography-excluded-paths.txt`; also on device test names with characters dex cannot hold, since CI never dexes on device tests |
 | ktlint | `./gradlew ktlintCheck` | Mac and CI | Kotlin sources and build scripts, official Kotlin style |
 | Android lint | `./gradlew :app:lintDebug :domain:lint` | Mac and CI | App and domain, warnings as errors |
-| On device tests | `ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest` | Mac, on the API 34 emulator; not in CI, which has no device | The locale date pattern from Android's own data, and the renderer's RemoteViews applied as a launcher would |
+| On device tests | `ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest` | Mac, on the API 34 emulator; not in CI, which has no device | The locale date pattern from Android's own data, and the renderer's RemoteViews applied as a launcher would; the README's picture, which a home screen has to show through |
 | Weather icon conversion | `./gradlew :icon-conversion:test` | Mac and CI, JVM only | Every condition has a drawable; committed drawables and lookup match a fresh conversion; icons are tintable; masks become clip paths |
 | Release signing guard | `./gradlew :app:assembleRelease` with the variables unset | Mac | Fails before compiling, naming each missing input |
 
@@ -50,6 +50,7 @@ before it is trusted.
 | Unused resources, with the theme file exempt | An unused colour planted in another file was still reported, 1 January 2027 |
 | Same Java in mise and CI | Its tests failed with no check, and with one that accepts anything. They plant another version on each side, a more exact one, another maker, and none, on every run, 1 January 2027 |
 | Release script | Its tests failed on the script as it was, which ignored the option and published, 1 January 2027 |
+| README picture | With the background 2 percent opaque it failed, saying the widget drew on all of its area, 1 January 2027 |
 | On device tests | Failed first because nothing they call existed; then the en-GB date test failed on real locale data (below), 22 November 2026 |
 
 ## On device tests on the Pixel
