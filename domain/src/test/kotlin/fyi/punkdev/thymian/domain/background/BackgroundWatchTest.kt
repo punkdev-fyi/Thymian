@@ -153,4 +153,9 @@ class BackgroundWatchTest {
 
         assertEquals("process_exit reason=unknown", recorded().last())
     }
+
+    @Test
+    fun `background data turned off for the app is part of the state`() {
+        assertEquals(usualState.detail + " data_restricted=true", usualState.copy(dataRestricted = true).detail)
+    }
 }

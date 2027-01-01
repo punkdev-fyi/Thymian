@@ -35,6 +35,8 @@ class PlatformBackgroundObservations(
             backgroundRestricted = activityManager.isBackgroundRestricted,
             batteryOptimised = !powerManager.isIgnoringBatteryOptimizations(applicationContext.packageName),
             networkBlocked = isNetworkBlocked(),
+            dataRestricted =
+                connectivityManager.restrictBackgroundStatus == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED,
         )
 
     // The only synchronous view of whether this app is blocked from the active network, which
@@ -45,7 +47,10 @@ class PlatformBackgroundObservations(
         val processState = ActivityManager.RunningAppProcessInfo()
         ActivityManager.getMyMemoryState(processState)
         if (processState.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE) return null
-        return connectivityManager.activeNetworkInfo?.detailedState == NetworkInfo.DetailedState.BLOCKED
+        val activeNetwork = connectivityManager.activeNetworkInfo ?: return null
+        if (activeNetwork.detailedState == NetworkInfo.DetailedState.BLOCKED) return true
+        // The limit is on metered networks only, so working Wi-Fi says nothing about it (specification 8.14).
+        return if (connectivityManager.isActiveNetworkMetered) false else null
     }
 
     override fun standbyBucketsSince(since: Instant): List<String> {

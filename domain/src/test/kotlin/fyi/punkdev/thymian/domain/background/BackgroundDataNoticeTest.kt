@@ -42,4 +42,29 @@ class BackgroundDataNoticeTest {
         assertEquals(false, BackgroundDataNotice.shouldShow(emptyList()))
         assertEquals(false, BackgroundDataNotice.shouldShow(listOf(state("unknown"))))
     }
+
+    private fun restrictedState(networkBlocked: String) =
+        state(networkBlocked).let { event -> event.copy(detail = "${event.detail} data_restricted=true") }
+
+    @Test
+    fun `an offline or Wi-Fi run cannot tell, so the earlier reading stands`() {
+        // Specification 8.14: such a run was recorded as allowed and hid the notice.
+        assertEquals(true, BackgroundDataNotice.shouldShow(listOf(state("true"), state("unknown"), state("unknown"))))
+    }
+
+    @Test
+    fun `shown when the phone says background data is off, even on Wi-Fi`() {
+        assertEquals(true, BackgroundDataNotice.shouldShow(listOf(restrictedState("unknown"))))
+    }
+
+    @Test
+    fun `hidden once the phone no longer says so, without waiting for mobile data`() {
+        assertEquals(false, BackgroundDataNotice.shouldShow(listOf(restrictedState("true"), state("unknown"))))
+        assertEquals(false, BackgroundDataNotice.shouldShow(listOf(restrictedState("unknown"), state("unknown"))))
+    }
+
+    @Test
+    fun `a block the phone does not explain stands until mobile data works`() {
+        assertEquals(true, BackgroundDataNotice.shouldShow(listOf(restrictedState("unknown"), state("true"), state("unknown"))))
+    }
 }

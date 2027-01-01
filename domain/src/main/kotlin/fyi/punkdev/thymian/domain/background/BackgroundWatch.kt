@@ -16,14 +16,19 @@ data class BackgroundState(
     val batteryOptimised: Boolean,
     /**
      * The network is up but this app may not use it from the background, such as background
-     * data off on mobile. Null while the app is on screen, where the limit does not apply.
+     * data off on mobile. Null where that cannot be told: on screen, offline, and on Wi-Fi,
+     * where the limit does not apply.
      */
     val networkBlocked: Boolean?,
+    /** The phone's own setting says this app may not use mobile data in the background. */
+    val dataRestricted: Boolean = false,
 ) {
     val detail: String
         get() =
             "bucket=$standbyBucket power_save=$powerSave device_idle=$deviceIdle " +
-                "background_restricted=$backgroundRestricted battery_optimised=$batteryOptimised network_blocked=${networkBlocked ?: "unknown"}"
+                "background_restricted=$backgroundRestricted battery_optimised=$batteryOptimised " +
+                "network_blocked=${networkBlocked ?: "unknown"}" +
+                if (dataRestricted) " data_restricted=true" else ""
 }
 
 /** The phone stopped the app's process, with the phone's reason in one word. */

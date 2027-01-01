@@ -558,7 +558,7 @@ a refresh and nothing recorded why.
 
 **MUST** check for those three at every automatic run, including one that is then refused as too soon.
 
-**MUST** record the network as unknown, not as allowed, for a reading taken while the app is on screen, because the background limit does not apply then.
+**MUST** record the network as unknown, not as allowed, for a reading taken while the app is on screen, because the background limit does not apply then. (8.14 adds offline and Wi-Fi.)
 
 ## 7.7 Settings screen
 
@@ -566,7 +566,7 @@ a refresh and nothing recorded why.
 
 **MUST** change nothing on the widget or in the stored location until Save is touched. Leaving the screen without saving while adding a widget leaves no widget behind. (Replaced on 1 January 2027 by 8.8: true when adding from the widget list, not from the button in 7.1.)
 
-**MUST** show the background data notice when the last automatic run that could tell found the network blocked in the background. Added in 1.0.4. It says that the weather stops updating away from Wi-Fi, in plain sight and not in a closed section, because documents go unread.
+**MUST** show the background data notice when the last automatic run that could tell found the network blocked in the background (made exact by 8.14). Added in 1.0.4. It says that the weather stops updating away from Wi-Fi, in plain sight and not in a closed section, because documents go unread.
 
 **MUST** give that notice a button, Allow background data, that opens the phone's page for that setting, or the app's own page in the system settings where the phone has none.
 
@@ -802,6 +802,20 @@ widget, even where the phone had not moved.
 **MUST NOT** show that name anywhere else. The widget then shows no place name.
 
 **MUST** forget the name and its rounded location when the remembered location is forgotten (8.2).
+
+## 8.14 Telling whether background data is off
+
+Replaces when the notice shows in 7.7, and extends 7.6. 1 January 2027. A
+reading taken offline or on Wi-Fi was recorded as allowed, so the notice went
+away while mobile data was still blocked.
+
+**MUST** record the network as unknown, as well as while the app is on screen, when the phone is offline or on a network that is not metered, such as most Wi-Fi.
+
+**MUST** add `data_restricted=true` to `background_state` when the phone's own setting stops the app using mobile data in the background. That can be read on any network.
+
+**MUST** show the background data notice when the latest reading says so, or when the last reading that could tell found the network blocked for a reason that setting does not explain.
+
+**MUST** remove the notice at the next reading after the setting is lifted. A block the setting did not explain stands until a reading on mobile data finds the network allowed.
 
 # Appendix A: Unverified values and claims
 
