@@ -116,6 +116,14 @@ These run on the developer's Mac and in CI. None ships in the app.
 - **Security:** build time only.
 - **Replacement cost:** low; ktfmt is the alternative.
 
+### mise (optional)
+
+- **Provides:** the Java CI uses, and one command for each everyday job, from `mise.toml`.
+- **Why:** it saves finding the right Java by hand. Nothing needs it: each task only calls a script or git, and both work without it.
+- **Version:** not pinned; it is installed by hand, and CI does not use it. Version 2026.12.16 was used on 1 January 2027.
+- **Licence:** MIT.
+- **Replacement cost:** none; delete `mise.toml` and its check.
+
 ## One time conversion tool
 
 `tools/icon-conversion`, run with `./gradlew :icon-conversion:convertWeatherIcons`.

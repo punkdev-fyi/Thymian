@@ -25,6 +25,7 @@ jobs:
           fetch-depth: 0
 
       # JDK 25 matches the Mac build; ktlint's JVM flag needs JDK 24 or later.
+      # mise.toml names the same one, which scripts/repository.sh checks.
       - name: Set up JDK 25
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:

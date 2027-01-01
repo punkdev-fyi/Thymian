@@ -11,6 +11,8 @@ repository root.
 | Everything below | `./build.sh`, which runs `./gradlew check assembleDebug` | The git hooks, Mac and CI | The whole automated gate |
 | The git hooks | `sh .githooks/tests/test-hooks.sh` | The `pre-push` hook and CI | Each message and push rule, against planted violations |
 | Commit messages since the rules began | `sh .githooks/check-history.sh HEAD` | The `pre-push` hook, on new commits, and CI | The form of every message after `eb8664b` |
+| Repository | `sh scripts/repository.sh`, which `build.sh` runs | The git hooks, Mac and CI | mise and continuous integration name the same Java |
+| Repository check | `sh scripts/repository-tests.sh`, which `build.sh` runs | The git hooks, Mac and CI | Plants the faults the last suite must refuse |
 | Domain unit tests | `./gradlew :domain:test` | Mac and CI, JVM only | Domain rules; the import boundary that keeps Android out of `domain` |
 | App unit tests | `./gradlew :app:testDebugUnitTest` | Mac and CI, JVM only | The Thyme theme file is the one its release published; the Thyme pink swatch is its primary text colour |
 | Typography scanner tests | `./gradlew :typography-check:test` | Mac and CI, JVM only | Each typography rule and exemption, against planted violations |
@@ -45,6 +47,7 @@ before it is trusted.
 | The git hooks | Seven faults planted one at a time in copies of the hooks, 1 January 2027: pushing over commits not fetched, deleting `main`, failing hook tests at a push, a missing `build.sh`, a vendor address, a robot mark and an AI assisted line. Six had gone unnoticed, and deleting `main` was refused only by another rule. Cases were added, and each fault then failed the tests |
 | Thyme theme file and swatch | Both failed before the file was added. Then one digit changed in an unused colour failed the digest test, and the swatch changed by one failed the swatch test, 1 January 2027 |
 | Unused resources, with the theme file exempt | An unused colour planted in another file was still reported, 1 January 2027 |
+| Same Java in mise and CI | Its tests failed with no check, and with one that accepts anything. They plant another version on each side, a more exact one, another maker, and none, on every run, 1 January 2027 |
 | On device tests | Failed first because nothing they call existed; then the en-GB date test failed on real locale data (below), 22 November 2026 |
 
 ## On device tests on the Pixel

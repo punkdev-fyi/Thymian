@@ -84,6 +84,19 @@ They run `build.sh` before each commit and push. They also want commit messages
 written as `type(scope): summary` with a short body, refuse attribution lines,
 and push only `main` and tags.
 
+### With mise
+
+[mise](https://mise.jdx.dev) is optional. It fetches the right Java and gives each job
+one command. Install it with `brew install mise`, then run `mise trust` here once.
+
+| Command | What it does |
+|---|---|
+| `mise run check` | Every check, then the debug app |
+| `mise run hooks` | Turns on the git hooks |
+
+Each task only calls a script. Gradle stays with its wrapper, and the Android SDK with
+Android Studio.
+
 ## Documents
 
 - [Building, installing over USB and releasing](docs/BUILDING.md)
