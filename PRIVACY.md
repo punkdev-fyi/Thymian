@@ -20,13 +20,18 @@ Nothing else: no account, no identifiers, no contacts, no usage data.
 ## Where it goes
 
 - **Open-Meteo** (api.open-meteo.com) receives the latitude and longitude of
-  the automatic or fixed location with each weather refresh, every 30 minutes
-  and when the weather is tapped. Open-Meteo's own terms govern what it keeps.
+  the automatic or fixed location, rounded to about a kilometre, with each
+  weather refresh: every 30 minutes, once more 10 minutes after one of those
+  fails, when the weather is tapped, when settings are saved, after a reboot and
+  after an app update. Open-Meteo's own terms govern what it keeps.
 - **Open-Meteo geocoding** (geocoding-api.open-meteo.com) receives the text
   typed into the place search.
 - **The platform Geocoder** turns coordinates into a place name. On Android it
   is supplied by the phone's system services, typically Google's on a phone
   with Google services; Thymian does not choose or control that backend.
+
+Weather refreshes happen only while a Thymian widget is placed. Removing the
+last one stops the refresh, and with it any use of the location.
 
 Location is sent nowhere else (specification 1.3). There are no analytics,
 tracking or advertising (specification 1.4).
@@ -40,7 +45,8 @@ tracking or advertising (specification 1.4).
   the next refresh that finds location permission refused.
 - A fixed place stays, with its name and coordinates, until another is chosen.
 - The newest 60 diagnostics events stay, and older ones are dropped.
-- All of it is deleted when the app is uninstalled.
+- All of it is deleted when the app is uninstalled. Removing the last widget
+  deletes that widget's settings but keeps the rest.
 - Widget settings are deleted when their widget is removed.
 - Nothing is backed up to the cloud or copied in a device transfer
   (`app/src/main/res/xml/data_extraction_rules.xml`).

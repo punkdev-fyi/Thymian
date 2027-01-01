@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import fyi.punkdev.thymian.composition.CompositionRoot
+import fyi.punkdev.thymian.weather.WeatherRefreshWorker
 
 /**
  * Receives the system's widget callbacks and delegates; it holds no rendering,
@@ -43,6 +44,12 @@ class ThymianWidgetProvider : AppWidgetProvider() {
         val settingsStore = CompositionRoot.widgetSettingsStore(context)
         appWidgetIds.forEach { appWidgetId -> settingsStore.delete(appWidgetId) }
         Log.i(LOG_TAG, "event=widget_settings_deleted instance_count=${appWidgetIds.size}")
+    }
+
+    /** The last widget is gone, so the location must no longer be used. Cancelling cannot form the loop described above. */
+    override fun onDisabled(context: Context) {
+        WeatherRefreshWorker.cancelAll(context)
+        Log.i(LOG_TAG, "event=refresh_cancelled reason=last_widget_removed")
     }
 
     override fun onReceive(

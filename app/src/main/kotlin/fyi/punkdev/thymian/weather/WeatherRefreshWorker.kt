@@ -17,6 +17,7 @@ import fyi.punkdev.thymian.domain.diagnostics.DiagnosticEvent
 import fyi.punkdev.thymian.domain.weather.RefreshOutcome
 import fyi.punkdev.thymian.domain.weather.RefreshRetryPolicy
 import fyi.punkdev.thymian.domain.weather.RefreshTrigger
+import fyi.punkdev.thymian.widget.PlacedWidgets
 import fyi.punkdev.thymian.widget.WidgetUpdater
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -32,6 +33,10 @@ class WeatherRefreshWorker(
     workerParameters: WorkerParameters,
 ) : Worker(appContext, workerParameters) {
     override fun doWork(): Result {
+        if (!PlacedWidgets.isAnyPlaced(applicationContext)) {
+            Log.i(LOG_TAG, "event=weather_refresh outcome=skipped reason=no_widget_placed")
+            return Result.success()
+        }
         val trigger =
             RefreshTrigger.entries.firstOrNull { entry -> entry.name == inputData.getString(TRIGGER_KEY) } ?: RefreshTrigger.AUTOMATIC
         val history = CompositionRoot.diagnosticsHistory(applicationContext)
@@ -77,7 +82,7 @@ class WeatherRefreshWorker(
 
     companion object {
         private const val LOG_TAG = "Thymian"
-        private const val REFRESH_NOW_WORK_NAME = "weather_refresh_now"
+        internal const val REFRESH_NOW_WORK_NAME = "weather_refresh_now"
         internal const val PERIODIC_WORK_NAME = "weather_refresh_periodic"
         private const val TRIGGER_KEY = "trigger"
         private const val RETRIES_KEY = "retries"
@@ -102,6 +107,13 @@ class WeatherRefreshWorker(
                     ).setBackoffCriteria(BackoffPolicy.LINEAR, RefreshRetryPolicy.RETRY_DELAY.toMinutes(), TimeUnit.MINUTES)
                     .build()
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(PERIODIC_WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
+        }
+
+        /** Stops the schedule and any refresh waiting to run, once no widget is left (specification 8.4). */
+        fun cancelAll(context: Context) {
+            val workManager = WorkManager.getInstance(context)
+            workManager.cancelUniqueWork(PERIODIC_WORK_NAME)
+            workManager.cancelUniqueWork(REFRESH_NOW_WORK_NAME)
         }
 
         /** When the periodic refresh next runs, or null when it is not scheduled. Blocking. */

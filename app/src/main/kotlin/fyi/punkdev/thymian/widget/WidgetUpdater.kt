@@ -1,7 +1,6 @@
 package fyi.punkdev.thymian.widget
 
 import android.appwidget.AppWidgetManager
-import android.content.ComponentName
 import android.content.Context
 import android.util.Log
 import fyi.punkdev.thymian.composition.CompositionRoot
@@ -33,7 +32,7 @@ object WidgetUpdater {
         onlyAppWidgetIds: IntArray? = null,
     ) {
         val appWidgetManager = AppWidgetManager.getInstance(context)
-        val appWidgetIds = onlyAppWidgetIds ?: appWidgetManager.getAppWidgetIds(ComponentName(context, ThymianWidgetProvider::class.java))
+        val appWidgetIds = onlyAppWidgetIds ?: PlacedWidgets.ids(context)
         val locale = context.resources.configuration.locales[0]
         for (appWidgetId in appWidgetIds) {
             appWidgetManager.updateAppWidget(appWidgetId, WidgetRenderer.render(context, widgetStateFor(context, appWidgetId), locale))

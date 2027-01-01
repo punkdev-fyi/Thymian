@@ -5,10 +5,12 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import fyi.punkdev.thymian.domain.weather.RefreshTrigger
+import fyi.punkdev.thymian.widget.PlacedWidgets
 
 /**
  * After a reboot or an app update (specification 1.4, CWE6): makes sure the
- * periodic refresh is scheduled and refreshes once. These broadcasts come only
+ * periodic refresh is scheduled and refreshes once, or with no widget placed
+ * that nothing is left scheduled (specification 8.4). These broadcasts come only
  * from the system and never as a result of scheduling work, so they cannot form
  * the loop that `onUpdate` did (deviation D10).
  */
@@ -18,6 +20,11 @@ class RefreshScheduleReceiver : BroadcastReceiver() {
         intent: Intent,
     ) {
         if (intent.action !in HANDLED_ACTIONS) return
+        if (!PlacedWidgets.isAnyPlaced(context)) {
+            WeatherRefreshWorker.cancelAll(context)
+            Log.i(LOG_TAG, "event=refresh_cancelled reason=no_widget_placed")
+            return
+        }
         Log.i(LOG_TAG, "event=refresh_schedule_ensured reason=${intent.action?.substringAfterLast('.')}")
         WeatherRefreshWorker.ensurePeriodic(context)
         WeatherRefreshWorker.refreshNow(context, RefreshTrigger.AUTOMATIC)

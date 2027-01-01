@@ -9,6 +9,9 @@ tag also names the gates cleared at that commit.
 
 ### Fixed
 
+- Removing the last widget now stops the weather refresh. Before, the app went
+  on finding the location and sending it to Open-Meteo every 30 minutes until
+  it was uninstalled. Updating the app also stops it where no widget is left.
 - With the temperature hidden, TalkBack now reads the place, the weather
   condition and whether the weather is out of date. Before, it read only the
   place.

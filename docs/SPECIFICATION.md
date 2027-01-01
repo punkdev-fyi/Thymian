@@ -510,7 +510,7 @@ appeared and no failure was recorded.
 
 **MUST** attempt the 30 minute refresh whether or not a network is available. An attempt with no network fails, is recorded, and redraws the widget.
 
-**MUST** start the schedule when settings are saved, and restore it after a reboot and after an app update.
+**MUST** start the schedule when settings are saved, and restore it after a reboot and after an app update. (Only while a widget is placed, 8.4.)
 
 **MUST** bring a schedule stored by an older version into line with the current rules, without shifting its timing. Added in 1.0.4: a phone kept a network requirement from an earlier build, and so never refreshed on mobile data.
 
@@ -712,6 +712,18 @@ refresh waited for the next scheduled one, 30 minutes later.
 **MUST NOT** retry when location permission is refused, because trying again cannot change that.
 
 **MUST NOT** retry any other refresh, such as one from a touch. A retry waiting its turn would hold back the next touch.
+
+## 8.4 No widget, no refresh
+
+Extends 7.5. 1 January 2027. Nothing stopped the schedule when the last widget
+was removed, so the app went on finding the location and sending it to
+Open-Meteo until it was uninstalled.
+
+**MUST** stop the schedule, and any refresh waiting to run, when the last widget is removed. Removing one of several changes nothing.
+
+**MUST NOT** start a refresh while no widget is placed: no location is found and nothing is sent.
+
+**MUST**, after a reboot or an app update with no widget placed, stop any schedule left behind rather than restore it.
 
 # Appendix A: Unverified values and claims
 
