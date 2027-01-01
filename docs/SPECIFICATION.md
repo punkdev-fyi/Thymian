@@ -564,7 +564,7 @@ a refresh and nothing recorded why.
 
 **MUST** show, from top to bottom: the live preview, the data credit, the background data notice when it applies, location, the widget's own settings, the Xiaomi battery guidance when it applies, diagnostics, and Save.
 
-**MUST** change nothing on the widget or in the stored location until Save is touched. Leaving the screen without saving while adding a widget leaves no widget behind.
+**MUST** change nothing on the widget or in the stored location until Save is touched. Leaving the screen without saving while adding a widget leaves no widget behind. (Replaced on 1 January 2027 by 8.8: true when adding from the widget list, not from the button in 7.1.)
 
 **MUST** show the background data notice when the last automatic run that could tell found the network blocked in the background. Added in 1.0.4. It says that the weather stops updating away from Wi-Fi, in plain sight and not in a closed section, because documents go unread.
 
@@ -749,6 +749,16 @@ Extends 7.4 and 7.10. 1 January 2027. A chosen app whose package name was longer
 than 64 characters was forgotten when its settings were next read.
 
 **MUST** keep a chosen app whose package name is up to 255 characters, and treat a longer one as no app chosen.
+
+## 8.8 Leaving settings without saving
+
+Replaces the last sentence of that rule in 7.7, which contradicted 7.1. The
+button in 7.1 has the home screen place the widget first, and its settings open
+only afterwards. An app cannot remove a widget from the home screen.
+
+**MUST**, when a widget is added from the home screen's widget list and its settings are left without saving, leave no widget behind.
+
+**MUST**, when a widget is added from the button in 7.1 and its settings are left without saving, leave the widget in place with the default settings. It is removed like any other widget. Until its settings are saved it starts no weather schedule of its own.
 
 # Appendix A: Unverified values and claims
 
