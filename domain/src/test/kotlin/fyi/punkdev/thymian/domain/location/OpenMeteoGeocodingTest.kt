@@ -77,4 +77,15 @@ class OpenMeteoGeocodingTest {
         assertEquals(10, candidates.size)
         assertEquals(PlaceNameChoice.MAXIMUM_LENGTH, candidates.first().name.length)
     }
+
+    @Test
+    fun `unknown fields are tolerated and counted`() {
+        assertEquals(0, OpenMeteoGeocoding.read(fixture("geocoding-munich.json")).unknownFieldCount)
+
+        val body = """{"extra":1,"results":[{"name":"Ulm","latitude":48.4,"longitude":9.99,"motto":"x","elevation":478.0}]}"""
+        val reading = OpenMeteoGeocoding.read(body.toByteArray())
+
+        assertEquals(2, reading.unknownFieldCount)
+        assertEquals(PlaceSearchResult.Found(listOf(PlaceCandidate("Ulm", null, null, Coordinates(48.4, 9.99)))), reading.result)
+    }
 }

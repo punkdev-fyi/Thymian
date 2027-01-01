@@ -146,7 +146,8 @@ object WidgetRenderer {
         context: Context,
         settings: WidgetSettings,
     ) {
-        val isLaunchable = { packageName: String -> context.packageManager.getLaunchIntentForPackage(packageName) != null }
+        // Not checked here: the touch itself finds a chosen app gone, records that and moves on (specification 8.15).
+        val isLaunchable = { _: String -> true }
         setOnClickPendingIntent(
             R.id.clock_block,
             PendingIntent.getActivity(

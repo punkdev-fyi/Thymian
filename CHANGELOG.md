@@ -31,6 +31,8 @@ tag also names the gates cleared at that commit.
   not moved.
 - The notice that background data is off no longer goes away after a refresh on
   Wi-Fi or offline while mobile data is still blocked.
+- Diagnostics now record a touch whose chosen app is no longer installed, and say
+  whether the schedule, a reboot or an app update asked for a refused refresh.
 - With the temperature hidden, TalkBack now reads the place, the weather
   condition and whether the weather is out of date. Before, it read only the
   place.

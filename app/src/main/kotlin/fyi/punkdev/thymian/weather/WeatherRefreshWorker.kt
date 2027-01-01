@@ -14,6 +14,7 @@ import androidx.work.WorkerParameters
 import fyi.punkdev.thymian.composition.CompositionRoot
 import fyi.punkdev.thymian.domain.RefreshPolicy
 import fyi.punkdev.thymian.domain.diagnostics.DiagnosticEvent
+import fyi.punkdev.thymian.domain.weather.AutomaticRefreshCause
 import fyi.punkdev.thymian.domain.weather.RefreshOutcome
 import fyi.punkdev.thymian.domain.weather.RefreshRetryPolicy
 import fyi.punkdev.thymian.domain.weather.RefreshTrigger
@@ -57,8 +58,11 @@ class WeatherRefreshWorker(
             return Result.success()
         }
         if (!throttle.tryStart(trigger)) {
-            Log.i(LOG_TAG, "event=weather_refresh outcome=throttled trigger=$trigger")
-            history.recordEvent(DiagnosticEvent(Instant.now(), "throttled", "trigger=$trigger"))
+            // A request queued by an older version names no cause.
+            val cause = AutomaticRefreshCause.entries.firstOrNull { entry -> entry.name == inputData.getString(CAUSE_KEY) }
+            val askedBy = "trigger=${cause ?: trigger}"
+            Log.i(LOG_TAG, "event=weather_refresh outcome=throttled $askedBy")
+            history.recordEvent(DiagnosticEvent(Instant.now(), "throttled", askedBy))
             return Result.success()
         }
         val outcome = CompositionRoot.refreshWeather(applicationContext).refresh(CompositionRoot.locationPreference(applicationContext))
@@ -95,6 +99,7 @@ class WeatherRefreshWorker(
         internal const val REFRESH_NOW_WORK_NAME = "weather_refresh_now"
         internal const val PERIODIC_WORK_NAME = "weather_refresh_periodic"
         private const val TRIGGER_KEY = "trigger"
+        private const val CAUSE_KEY = "cause"
         private const val RETRIES_KEY = "retries"
         private const val REQUESTED_AT_KEY = "requested_at_epoch_millis"
         private const val NOT_REQUESTED = -1L
@@ -115,6 +120,7 @@ class WeatherRefreshWorker(
                         Data
                             .Builder()
                             .putString(TRIGGER_KEY, RefreshTrigger.AUTOMATIC.name)
+                            .putString(CAUSE_KEY, AutomaticRefreshCause.SCHEDULE.name)
                             .putBoolean(RETRIES_KEY, true)
                             .build(),
                     ).setBackoffCriteria(BackoffPolicy.LINEAR, RefreshRetryPolicy.RETRY_DELAY.toMinutes(), TimeUnit.MINUTES)
@@ -148,6 +154,7 @@ class WeatherRefreshWorker(
         fun refreshNow(
             context: Context,
             trigger: RefreshTrigger,
+            cause: AutomaticRefreshCause? = null,
         ) {
             val isRequested = trigger == RefreshTrigger.USER_REQUESTED
             val request =
@@ -157,6 +164,7 @@ class WeatherRefreshWorker(
                         Data
                             .Builder()
                             .putString(TRIGGER_KEY, trigger.name)
+                            .putString(CAUSE_KEY, cause?.name)
                             .putLong(REQUESTED_AT_KEY, if (isRequested) System.currentTimeMillis() else NOT_REQUESTED)
                             .build(),
                     ).build()

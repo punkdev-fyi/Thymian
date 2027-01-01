@@ -20,10 +20,20 @@ class HttpPlaceSearch(
             return PlaceSearchResult.Failed
         }
         val body = reply as HttpReply.Body
-        val result = if (body.status in BoundedHttpGet.HTTP_SUCCESS) OpenMeteoGeocoding.parse(body.bytes) else PlaceSearchResult.Failed
+        val reading = OpenMeteoGeocoding.read(body.bytes)
+        val result = if (body.status in BoundedHttpGet.HTTP_SUCCESS) reading.result else PlaceSearchResult.Failed
         when (result) {
-            is PlaceSearchResult.Found -> Log.i(LOG_TAG, "event=place_search status=${body.status} candidates=${result.candidates.size}")
-            PlaceSearchResult.Failed -> Log.w(LOG_TAG, "event=place_search_failed status=${body.status} body_length=${body.bytes.size}")
+            is PlaceSearchResult.Found -> {
+                Log.i(
+                    LOG_TAG,
+                    "event=place_search status=${body.status} candidates=${result.candidates.size} " +
+                        "unknown_fields=${reading.unknownFieldCount}",
+                )
+            }
+
+            PlaceSearchResult.Failed -> {
+                Log.w(LOG_TAG, "event=place_search_failed status=${body.status} body_length=${body.bytes.size}")
+            }
         }
         return result
     }

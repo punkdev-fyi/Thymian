@@ -8,6 +8,7 @@ import android.location.LocationManager
 import android.location.LocationRequest
 import android.os.CancellationSignal
 import android.os.SystemClock
+import android.util.Log
 import fyi.punkdev.thymian.domain.location.Coordinates
 import fyi.punkdev.thymian.domain.location.DeviceLocationSource
 import fyi.punkdev.thymian.domain.location.LocatedFix
@@ -43,6 +44,7 @@ class PlatformDeviceLocationSource(
                 ?.toLocatedFix()
         } catch (permissionMissing: SecurityException) {
             // Running in the background without Allow all the time: the chain falls back.
+            Log.w(LOG_TAG, "event=location_refused request=last_known")
             null
         }
 
@@ -66,6 +68,7 @@ class PlatformDeviceLocationSource(
             finished.await(FRESH_FIX_WAIT.toMillis() + LATCH_MARGIN_MILLISECONDS, TimeUnit.MILLISECONDS)
             arrived.get()?.toLocatedFix()
         } catch (permissionMissing: SecurityException) {
+            Log.w(LOG_TAG, "event=location_refused request=current")
             null
         }
     }
@@ -77,6 +80,8 @@ class PlatformDeviceLocationSource(
     }
 
     private companion object {
+        const val LOG_TAG = "Thymian"
+
         // The Plan spike waited 30 seconds and got nothing; waiting longer would only hold up the refresh.
         val FRESH_FIX_WAIT: Duration = Duration.ofSeconds(30)
         const val LATCH_MARGIN_MILLISECONDS = 2_000L

@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import fyi.punkdev.thymian.domain.weather.AutomaticRefreshCause
 import fyi.punkdev.thymian.domain.weather.RefreshTrigger
 import fyi.punkdev.thymian.widget.PlacedWidgets
 
@@ -27,7 +28,9 @@ class RefreshScheduleReceiver : BroadcastReceiver() {
         }
         Log.i(LOG_TAG, "event=refresh_schedule_ensured reason=${intent.action?.substringAfterLast('.')}")
         WeatherRefreshWorker.ensurePeriodic(context)
-        WeatherRefreshWorker.refreshNow(context, RefreshTrigger.AUTOMATIC)
+        val cause =
+            if (intent.action == Intent.ACTION_BOOT_COMPLETED) AutomaticRefreshCause.REBOOT else AutomaticRefreshCause.APP_UPDATE
+        WeatherRefreshWorker.refreshNow(context, RefreshTrigger.AUTOMATIC, cause)
     }
 
     private companion object {

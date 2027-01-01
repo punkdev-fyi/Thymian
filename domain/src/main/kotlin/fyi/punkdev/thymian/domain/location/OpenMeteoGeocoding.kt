@@ -56,6 +56,11 @@ object OpenMeteoGeocoding {
     const val MAXIMUM_BODY_BYTES = 64 * 1024
     private const val ENDPOINT = "https://geocoding-api.open-meteo.com/v1/search"
     private const val MAXIMUM_CANDIDATES = 10
+    private val KNOWN_TOP_LEVEL_FIELDS = setOf("results", "generationtime_ms", "error", "reason")
+    private val KNOWN_CANDIDATE_FIELDS =
+        setOf("id", "name", "latitude", "longitude", "elevation", "timezone", "feature_code", "country_code", "country", "country_id") +
+            setOf("population", "postcodes") +
+            (1..4).flatMap { level -> listOf("admin$level", "admin${level}_id") }
     private val LANGUAGE_CODE_PATTERN = Regex("[a-z]{2}")
     private val COUNTRY_CODE_PATTERN = Regex("[A-Z]{2}")
 
@@ -68,14 +73,32 @@ object OpenMeteoGeocoding {
         return "$ENDPOINT?name=$encodedName&count=$MAXIMUM_CANDIDATES&language=$language&format=json"
     }
 
-    fun parse(body: ByteArray): PlaceSearchResult {
-        if (body.size > MAXIMUM_BODY_BYTES) return PlaceSearchResult.Failed
+    /** A reply's result, and how many fields in it the contract does not list (deviation D2). */
+    data class Reading(
+        val result: PlaceSearchResult,
+        val unknownFieldCount: Int,
+    )
+
+    fun parse(body: ByteArray): PlaceSearchResult = read(body).result
+
+    fun read(body: ByteArray): Reading {
+        if (body.size > MAXIMUM_BODY_BYTES) return Reading(PlaceSearchResult.Failed, 0)
         val root =
             try {
                 Json.parseToJsonElement(body.decodeToString()) as? JsonObject
             } catch (malformedJson: SerializationException) {
                 null
-            } ?: return PlaceSearchResult.Failed
+            } ?: return Reading(PlaceSearchResult.Failed, 0)
+        return Reading(resultFrom(root), unknownFieldsIn(root))
+    }
+
+    private fun unknownFieldsIn(root: JsonObject): Int =
+        root.keys.count { field -> field !in KNOWN_TOP_LEVEL_FIELDS } +
+            (root["results"] as? JsonArray).orEmpty().filterIsInstance<JsonObject>().sumOf { candidate ->
+                candidate.keys.count { field -> field !in KNOWN_CANDIDATE_FIELDS }
+            }
+
+    private fun resultFrom(root: JsonObject): PlaceSearchResult {
         if ((root["error"] as? JsonPrimitive)?.booleanOrNull == true) return PlaceSearchResult.Failed
         val results = root["results"] ?: return PlaceSearchResult.Found(emptyList())
         if (results !is JsonArray) return PlaceSearchResult.Failed

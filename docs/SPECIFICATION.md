@@ -473,7 +473,7 @@ running, and a touch that did nothing left no trace.
 
 **MUST** act on a touch on either side without depending on the app already running, and without showing any screen of Thymian's own.
 
-**MUST** record every touch in diagnostics before acting on it, and every failure to open something, with its reason (7.6).
+**MUST** record every touch in diagnostics before acting on it, and every failure to open something, with its reason (7.6, made exact by 8.15).
 
 **MUST NOT** let another app trigger these touch actions.
 
@@ -545,7 +545,7 @@ versions are compared:
 | `refreshed` | the weather was updated | location source, and whether the place was named |
 | `location_unavailable` | no location could be used | the reason |
 | `weather_unavailable` | the weather could not be fetched or used | the kind of failure, and the location source |
-| `throttled` | an automatic refresh was refused (7.5) | what asked for it |
+| `throttled` | an automatic refresh was refused (7.5) | what asked for it (8.15) |
 | `tapped` | either side was touched | the side, and the target or action |
 | `tap_failed` | something did not open | the side and the reason |
 | `tap_fallback` | the clock touch moved on to its next target | the new target |
@@ -816,6 +816,18 @@ away while mobile data was still blocked.
 **MUST** show the background data notice when the latest reading says so, or when the last reading that could tell found the network blocked for a reason that setting does not explain.
 
 **MUST** remove the notice at the next reading after the setting is lifted. A block the setting did not explain stands until a reading on mobile data finds the network allowed.
+
+## 8.15 Diagnostics that were missing
+
+Makes 7.2, 7.6 and 7.10 exact. 1 January 2027.
+
+**MUST** try a chosen app that is no longer installed when its side is touched, and record the failure. The clock side then moves on as in 7.3, and the weather side still refreshes.
+
+**MUST** say what asked for a refused refresh in `throttled`: `SCHEDULE`, `REBOOT` or `APP_UPDATE`. `AUTOMATIC` means a request made by an older version.
+
+**MUST** write a log line when the phone refuses a location request, and when finding a place name takes longer than 10 seconds.
+
+**MUST** count unknown fields in place search replies in the log, as for the forecast.
 
 # Appendix A: Unverified values and claims
 

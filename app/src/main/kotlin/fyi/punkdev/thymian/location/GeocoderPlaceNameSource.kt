@@ -40,7 +40,7 @@ class GeocoderPlaceNameSource(
                 }
             },
         )
-        finished.await(WAIT_SECONDS, TimeUnit.SECONDS)
+        if (!finished.await(WAIT_SECONDS, TimeUnit.SECONDS)) Log.w(LOG_TAG, "event=geocoder_timeout seconds=$WAIT_SECONDS")
         val address = found.get() ?: return null
         return PlaceNameChoice.choose(address.locality, address.subAdminArea, address.adminArea)
     }
