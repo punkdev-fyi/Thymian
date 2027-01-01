@@ -16,6 +16,8 @@ bad() {
     grep -qE '^(commit message|pre-commit: refused|pre-push: refused): ' "$work/out" || { cat "$work/out"; broken "refused without a reason: $label"; }
     pass
 }
+# Where another rule would refuse too, the refusal must give this rule's own reason.
+because() { grep -qF "$1" "$work/out" || { cat "$work/out"; broken "refused for another reason: $label"; }; }
 message() { printf "$1" | sh "$hooks/check-message.sh"; }
 
 label=plain; good message 'feat(app): add a thing\n\nAdds the thing.\n'
@@ -29,6 +31,10 @@ label='no blank line'; bad message 'feat(app): add\nBody.\n'
 label='long title'; bad message "feat(app): $(printf '%070d' 0)\n\nBody.\n"
 label='co-author'; bad message 'feat(app): add\n\nBody.\n\nCo-Authored-By: Someone <a@b.c>\n'
 label='generated with'; bad message 'feat(app): add\n\nGenerated with [Claude Code](https://x)\n'
+label='vendor address'; bad message 'feat(app): add\n\nSent from noreply@anthropic.com\n'
+label='robot mark'; bad message 'feat(app): add\n\nAdds it. \360\237\244\226\n'
+label='ai generated'; bad message 'feat(app): add\n\nAI generated code.\n'
+label='llm assisted'; bad message 'feat(app): add\n\nAn LLM-assisted change.\n'
 label='attributed merge'; bad message "Merge branch 'x'\n\nCo-Authored-By: Someone <a@b.c>\n"
 
 git init -q --bare "$work/remote"
@@ -55,15 +61,23 @@ echo 'exit 1' >build.sh
 label='broken file that is not staged'; echo a >a; git add a; good commit 'feat(app): two'
 label='broken file that is staged'; git add build.sh; bad commit 'feat(app): three'
 git reset -q --hard
+label='no build.sh in what is staged'; git rm -q --cached build.sh; bad commit 'feat(app): three'; because 'build.sh is missing'
+git reset -q --hard
 label='first push'; good git push -q origin main
 label='push another branch'; bad git push -q origin main:other
-label='delete main'; bad git push -q origin :main
+label='delete main'; bad git push -q origin :main; because 'deleting main'
 git commit -q --no-verify --allow-empty -m 'skipped the hook'
 label='bad message at push'; bad git push -q origin main
 git reset -q --hard HEAD~1
 echo 'exit 1' >build.sh; git add .; git commit -q --no-verify -m 'fix(app): broken' -m 'Body.'
 label='broken build at push'; bad git push -q origin main
+git reset -q --hard HEAD~1; echo 'exit 1' >.githooks/tests/test-hooks.sh; git add .; git commit -q -m 'fix(app): break the hook tests' -m 'Body.'
+label='failing hook tests at push'; bad git push -q origin main; because 'the hook checks failed'
 git reset -q --hard HEAD~2; echo b >b; git add b; git commit -q -m 'feat(app): other' -m 'Body.'
 label='overwrite main'; bad git push -q --force origin main
+git clone -q "$work/remote" "$work/other"
+git -C "$work/other" -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit -q --allow-empty -m 'feat(app): elsewhere' -m 'Body.'
+git -C "$work/other" push -q origin main
+label='overwrite commits not fetched'; bad git push -q --force origin main; because 'commits that are not here'
 [ -z "$(ls "$TMPDIR")" ] || broken "a copy was left behind"
 echo "$count hook checks passed"
