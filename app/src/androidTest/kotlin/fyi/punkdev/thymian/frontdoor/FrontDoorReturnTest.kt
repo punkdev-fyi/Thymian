@@ -39,9 +39,10 @@ class FrontDoorReturnTest {
 
     @Before
     fun startWithNoWidget() {
+        // First, because the clean up runs even when the check below skips the test.
+        instrumentation.addMonitor(settingsMonitor)
         widgetHost.removeAll()
         assumeTrue("the phone has its own widget", widgetHost.placedWidgetCount() == 0)
-        instrumentation.addMonitor(settingsMonitor)
     }
 
     @After

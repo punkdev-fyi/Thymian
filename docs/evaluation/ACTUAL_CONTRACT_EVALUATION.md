@@ -1496,3 +1496,17 @@ Each was found by reading and has not been reproduced on a phone:
    No decision or deviation covers this. Either add a retry, or decide that the
    30 minute schedule is enough and amend the specification. (Fixed 1 January
    2027, specification 8.3: one retry after 10 minutes.)
+
+## 21. Review findings after the specification update
+
+1 January 2027. Found in a review of the software against the specification,
+confirmed by reading the source, and each seen as a failing test before its fix
+except the last, which is a correction to the specification:
+
+| Finding | Now in the specification |
+|---|---|
+| The refresh, and the use of location, went on after the last widget was removed | 8.4 |
+| A refresh from a save or a touch was dropped while another was queued or running | 8.5 |
+| The home screen icon's screen did not notice a widget added by hand | 8.6 |
+| A chosen app with a package name over 64 characters was forgotten | 8.7 |
+| 7.7 said leaving settings unsaved never leaves a widget, which the add button cannot meet | 8.8 |

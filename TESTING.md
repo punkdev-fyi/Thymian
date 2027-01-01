@@ -56,6 +56,10 @@ adb -s 61310DLCH000ZB install -r app/build/outputs/apk/androidTest/debug/app-deb
 adb -s 61310DLCH000ZB shell am instrument -w fyi.punkdev.thymian.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
+`RefreshNeedsWidgetTest` and `FrontDoorReturnTest` place and remove real
+widgets, and are skipped on a phone that has its own Thymian widget. Run them on
+the emulator with none placed.
+
 Android's locale data differs by version: on 22 November 2026 the en-GB date
 pattern was `EEE, d MMMM` on the API 34 emulator and `EEE d MMMM` on the Pixel
 (API 37). The date test therefore checks field order and month width, with
