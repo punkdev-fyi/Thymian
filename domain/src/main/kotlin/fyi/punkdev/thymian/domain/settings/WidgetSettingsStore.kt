@@ -24,7 +24,7 @@ interface KeyValueStore {
 /**
  * Keeps each instance's settings under `widget.<id>.<setting key>` with a
  * schema version. Stored text is read back defensively (datum 0.10): a value
- * longer than [MAXIMUM_STORED_LENGTH] or unreadable falls back to its default,
+ * longer than its declaration allows or unreadable falls back to its default,
  * a number out of bounds is clamped, and a different schema version is not
  * trusted at all.
  */
@@ -65,7 +65,7 @@ class KeyValueWidgetSettingsStore(
         declaration: SettingDeclaration<T>,
         storedText: String?,
     ): WidgetSettings {
-        if (storedText == null || storedText.length > MAXIMUM_STORED_LENGTH) return this
+        if (storedText == null || storedText.length > declaration.maximumStoredLength) return this
         val decoded = declaration.decode(storedText) ?: return this
         return with(declaration, decoded)
     }
@@ -80,8 +80,5 @@ class KeyValueWidgetSettingsStore(
     private companion object {
         const val SCHEMA_VERSION_KEY = "schema_version"
         const val SCHEMA_VERSION = "1"
-
-        // Longer than any value a declaration encodes, so anything bigger is not ours.
-        const val MAXIMUM_STORED_LENGTH = 64
     }
 }

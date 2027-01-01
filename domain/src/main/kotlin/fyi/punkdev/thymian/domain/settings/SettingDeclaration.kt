@@ -19,7 +19,15 @@ sealed class SettingDeclaration<T : Any>(
     /** Returns null when [storedText] is not a value of this setting. */
     abstract fun decode(storedText: String): T?
 
+    /** The longest stored text that can be a value of this setting; anything longer is not read. */
+    open val maximumStoredLength: Int = DEFAULT_MAXIMUM_STORED_LENGTH
+
     override fun toString(): String = key
+
+    private companion object {
+        // Longer than any number, colour or choice encodes to.
+        const val DEFAULT_MAXIMUM_STORED_LENGTH = 64
+    }
 }
 
 class ToggleSetting(
@@ -77,6 +85,8 @@ class AppPackageSetting(
     label: String,
     note: String? = null,
 ) : SettingDeclaration<String>(key, label, defaultValue = "", note) {
+    override val maximumStoredLength: Int = MAXIMUM_LENGTH
+
     override fun normalise(value: String): String = if (isPackageName(value)) value else ""
 
     override fun encode(value: String): String = normalise(value)

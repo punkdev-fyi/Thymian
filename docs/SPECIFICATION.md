@@ -743,6 +743,13 @@ offer to add one.
 
 **MUST** look again each time the screen comes back into view, and open the new widget's settings when one has been added since, by hand or from the button.
 
+## 8.7 Chosen apps with long names
+
+Extends 7.4 and 7.10. 1 January 2027. A chosen app whose package name was longer
+than 64 characters was forgotten when its settings were next read.
+
+**MUST** keep a chosen app whose package name is up to 255 characters, and treat a longer one as no app chosen.
+
 # Appendix A: Unverified values and claims
 
 | Claim | Settled by |

@@ -17,6 +17,8 @@ tag also names the gates cleared at that commit.
   so a newly chosen place could show the old place's weather.
 - Tapping the Thymian icon after adding a widget by hand now opens its
   settings. Before, it could stay on the screen offering to add one.
+- An app chosen to open from a touch is no longer forgotten when its package
+  name is longer than 64 characters.
 - With the temperature hidden, TalkBack now reads the place, the weather
   condition and whether the weather is out of date. Before, it read only the
   place.

@@ -79,6 +79,22 @@ class WidgetSettingsStoreTest {
     }
 
     @Test
+    fun `a chosen app is kept up to the longest package name allowed and dropped beyond it`() {
+        val longestPackageName = "fyi." + "a".repeat(251)
+        val withLongNames =
+            customised
+                .with(SettingDeclarations.CLOCK_TAP_APP_PACKAGE, longestPackageName)
+                .with(SettingDeclarations.WEATHER_TAP_APP_PACKAGE, longestPackageName)
+        settingsStore.save(appWidgetId = 7, settings = withLongNames)
+
+        assertEquals(255, longestPackageName.length)
+        assertEquals(withLongNames, settingsStore.load(appWidgetId = 7))
+
+        keyValueStore.writeAll(mapOf("widget.7.clock_tap_app_package" to longestPackageName + "a"))
+        assertEquals("", settingsStore.load(appWidgetId = 7)[SettingDeclarations.CLOCK_TAP_APP_PACKAGE])
+    }
+
+    @Test
     fun `settings stored under a different schema version are not trusted`() {
         settingsStore.save(appWidgetId = 7, settings = customised)
         keyValueStore.writeAll(mapOf("widget.7.schema_version" to "999"))
