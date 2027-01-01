@@ -8,7 +8,9 @@ repository root.
 
 | Suite | Command | Runs where | What it covers |
 |---|---|---|---|
-| Everything below | `./gradlew check assembleDebug` | Mac and CI | The whole automated gate |
+| Everything below | `./build.sh`, which runs `./gradlew check assembleDebug` | The git hooks, Mac and CI | The whole automated gate |
+| The git hooks | `sh .githooks/tests/test-hooks.sh` | The `pre-push` hook and CI | Each message and push rule, against planted violations |
+| Commit messages since the rules began | `sh .githooks/check-history.sh HEAD` | The `pre-push` hook, on new commits, and CI | The form of every message after `eb8664b` |
 | Domain unit tests | `./gradlew :domain:test` | Mac and CI, JVM only | Domain rules; the import boundary that keeps Android out of `domain` |
 | Typography scanner tests | `./gradlew :typography-check:test` | Mac and CI, JVM only | Each typography rule and exemption, against planted violations |
 | Typography check | `./gradlew :typography-check:checkTypography` | Mac and CI | Every tracked and untracked file except the explicit list in `config/typography-excluded-paths.txt`; also on device test names with characters dex cannot hold, since CI never dexes on device tests |
@@ -18,8 +20,8 @@ repository root.
 | Weather icon conversion | `./gradlew :icon-conversion:test` | Mac and CI, JVM only | Every condition has a drawable; committed drawables and lookup match a fresh conversion; icons are tintable; masks become clip paths |
 | Release signing guard | `./gradlew :app:assembleRelease` with the variables unset | Mac | Fails before compiling, naming each missing input |
 
-CI is `.github/workflows/ci.yml`; it runs `./gradlew check assembleDebug` on
-JDK 25 on every push and pull request.
+CI is `.github/workflows/ci.yml`; it runs `./build.sh` and the two hook checks
+on JDK 25 on every push and pull request.
 
 ## Proof that each check can fail
 

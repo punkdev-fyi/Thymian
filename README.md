@@ -68,9 +68,21 @@ contains no location or weather details.
 
 ## Build
 
+This runs every check and builds the debug app:
+
 ```bash
-./gradlew check assembleDebug
+./build.sh
 ```
+
+Turn the git hooks on once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+They run `build.sh` before each commit and push. They also want commit messages
+written as `type(scope): summary` with a short body, refuse attribution lines,
+and push only `main` and tags.
 
 ## Documents
 

@@ -1,0 +1,4 @@
+# The hooks and scripts need LF, even in a Windows checkout.
+*.sh text eol=lf
+.githooks/** text eol=lf
+gradlew text eol=lf

@@ -21,6 +21,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Full history, for the commit message rules.
+          fetch-depth: 0
 
       # JDK 25 matches the Mac build; ktlint's JVM flag needs JDK 24 or later.
       - name: Set up JDK 25
@@ -42,8 +44,18 @@ jobs:
           # The default 'enhanced' cache is a proprietary component; 'basic' is the MIT licensed one.
           cache-provider: basic
 
+      # The same script the git hooks run.
       - name: Run every check and build the debug APK
-        run: ./gradlew check assembleDebug
+        run: ./build.sh
+
+      - name: Test the git hooks
+        run: sh .githooks/tests/test-hooks.sh
+
+      # A pull request is checked up to its own head, not the merge commit made for it.
+      - name: Check commit messages
+        run: sh .githooks/check-history.sh "${PULL_REQUEST_HEAD:-HEAD}"
+        env:
+          PULL_REQUEST_HEAD: ${{ github.event.pull_request.head.sha }}
 
       - name: Keep the debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
