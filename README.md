@@ -93,6 +93,7 @@ one command. Install it with `brew install mise`, then run `mise trust` here onc
 |---|---|
 | `mise run check` | Every check, then the debug app |
 | `mise run hooks` | Turns on the git hooks |
+| `mise run release:build` | Builds and checks the signed app, publishing nothing |
 
 Each task only calls a script. Gradle stays with its wrapper, and the Android SDK with
 Android Studio.

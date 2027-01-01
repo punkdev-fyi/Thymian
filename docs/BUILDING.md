@@ -57,6 +57,13 @@ repository or in Gradle files; the build reads `THYMIAN_KEYSTORE_PASSWORD`
 and `THYMIAN_KEY_PASSWORD` from its environment and stops before compiling if
 either, or the keystore, is missing.
 
+To build and check the signed app from the last commit without publishing it,
+which leaves the APK and its digest in `build/release`:
+
+```bash
+./scripts/release.sh --build-only
+```
+
 To publish a release that the phone can download (installing steps are in the README):
 
 1. Raise `versionCode` and set `versionName` in `app/build.gradle.kts`. Every
@@ -74,8 +81,8 @@ To publish a release that the phone can download (installing steps are in the RE
 It checks that the tree is clean and matches the pushed `origin/main`, that
 the version has a changelog section and no release yet, asks for the two
 passwords without echoing them unless both variables are already set, runs
-every check, builds and signs the APK, prints the signing certificate's
-fingerprint, and publishes a GitHub release `v` plus the version with the APK
+every check, builds and signs the APK, refuses it unless it carries the
+certificate every release has, and publishes a GitHub release `v` plus the version with the APK
 attached as `thymian-` plus the version `.apk`. Publishing creates the tag on
 GitHub.
 
@@ -91,5 +98,5 @@ download, which releases serve directly.
 | `domain/` | Pure Kotlin value types and rules, no Android imports |
 | `tools/typography-check/` | The datum 0.8 typography scan, run by `check` |
 | `config/` | The typography check's explicit exclusion list |
-| `scripts/` | `release.sh`, which builds, signs and publishes a release |
+| `scripts/` | `release.sh`, which builds, signs and publishes a release, and the checks of it and of the repository that `build.sh` runs |
 | `docs/` | Specification, Plan record and evidence, and the project records |

@@ -13,6 +13,7 @@ repository root.
 | Commit messages since the rules began | `sh .githooks/check-history.sh HEAD` | The `pre-push` hook, on new commits, and CI | The form of every message after `eb8664b` |
 | Repository | `sh scripts/repository.sh`, which `build.sh` runs | The git hooks, Mac and CI | mise and continuous integration name the same Java |
 | Repository check | `sh scripts/repository-tests.sh`, which `build.sh` runs | The git hooks, Mac and CI | Plants the faults the last suite must refuse |
+| Release script | `sh scripts/release-tests.sh`, which `build.sh` runs | The git hooks, Mac and CI | What `release.sh` builds, refuses and publishes, in a throwaway repository with stand ins for Gradle, the signer and GitHub. A real signed build is only run by hand |
 | Domain unit tests | `./gradlew :domain:test` | Mac and CI, JVM only | Domain rules; the import boundary that keeps Android out of `domain` |
 | App unit tests | `./gradlew :app:testDebugUnitTest` | Mac and CI, JVM only | The Thyme theme file is the one its release published; the Thyme pink swatch is its primary text colour |
 | Typography scanner tests | `./gradlew :typography-check:test` | Mac and CI, JVM only | Each typography rule and exemption, against planted violations |
@@ -48,6 +49,7 @@ before it is trusted.
 | Thyme theme file and swatch | Both failed before the file was added. Then one digit changed in an unused colour failed the digest test, and the swatch changed by one failed the swatch test, 1 January 2027 |
 | Unused resources, with the theme file exempt | An unused colour planted in another file was still reported, 1 January 2027 |
 | Same Java in mise and CI | Its tests failed with no check, and with one that accepts anything. They plant another version on each side, a more exact one, another maker, and none, on every run, 1 January 2027 |
+| Release script | Its tests failed on the script as it was, which ignored the option and published, 1 January 2027 |
 | On device tests | Failed first because nothing they call existed; then the en-GB date test failed on real locale data (below), 22 November 2026 |
 
 ## On device tests on the Pixel

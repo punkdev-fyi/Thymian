@@ -15,3 +15,9 @@ run = "./build.sh"
 [tasks.hooks]
 description = "Turn on the git hooks, once per clone"
 run = "git config core.hooksPath .githooks"
+
+[tasks."release:build"]
+description = "Build the signed app and check it, publishing nothing"
+# It asks for the passwords, so it needs the terminal to itself.
+raw = true
+run = "./scripts/release.sh --build-only"

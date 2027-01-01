@@ -660,7 +660,7 @@ Replaces never published in 1.1. The signing rules in 2.6 stand.
 
 **MUST NOT** publish to an app store.
 
-**MUST** sign every release with the same certificate, so that a newer release installs over an older one and keeps every widget's settings.
+**MUST** sign every release with the same certificate, so that a newer release installs over an older one and keeps every widget's settings. (Checked before publishing, 8.20.)
 
 **MUST** build a release only from `main` exactly as pushed, with every check passing.
 
@@ -912,6 +912,17 @@ name its version, so it is named here. Two of its colours are used:
 
 The rest of the theme is not applied. The widget's default look stays as in 1.3
 and 7.9, and its settings screen follows the phone.
+
+## 8.20 A signed build without a release
+
+Extends 7.12. 1 January 2027. The only way to make a signed app also published
+it, so a signed build could not be tried first.
+
+**MUST** be able to build and check the signed app without publishing anything or creating a tag. It is built from a commit, which need not be pushed. It is not a release, and **MUST NOT** be given out as one.
+
+**MUST** publish only when asked for exactly that. An option that is not known stops before anything is built.
+
+**MUST** refuse an app whose certificate is not the one every release carries, whether or not it is to be published.
 
 # Appendix A: Unverified values and claims
 
