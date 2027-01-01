@@ -59,6 +59,15 @@ class RefreshThrottle(
         return true
     }
 
+    /**
+     * True when a refresh started after [requestedAt], so it already used the
+     * settings of that moment and repeated touches need not each fetch again.
+     */
+    fun isAnswered(requestedAt: Instant): Boolean {
+        val lastAttempt = attemptStore.lastAttempt() ?: return false
+        return lastAttempt.isAfter(requestedAt) && !lastAttempt.isAfter(timeSource.now())
+    }
+
     companion object {
         val MINIMUM_AUTOMATIC_GAP: Duration = Duration.ofMinutes(10)
     }

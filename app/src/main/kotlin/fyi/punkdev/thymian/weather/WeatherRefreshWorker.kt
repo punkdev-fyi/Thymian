@@ -32,7 +32,11 @@ class WeatherRefreshWorker(
     appContext: Context,
     workerParameters: WorkerParameters,
 ) : Worker(appContext, workerParameters) {
-    override fun doWork(): Result {
+    // One at a time: the schedule and a requested refresh are separate work, and the one that started first
+    // could otherwise finish last and put an old place's weather over the new one's.
+    override fun doWork(): Result = synchronized(refreshLock) { refresh() }
+
+    private fun refresh(): Result {
         if (!PlacedWidgets.isAnyPlaced(applicationContext)) {
             Log.i(LOG_TAG, "event=weather_refresh outcome=skipped reason=no_widget_placed")
             return Result.success()
@@ -46,7 +50,13 @@ class WeatherRefreshWorker(
                 .backgroundWatch(applicationContext)
                 .periodicRunStarted(Instant.now(), CompositionRoot.backgroundObservations(applicationContext))
         }
-        if (!CompositionRoot.refreshThrottle(applicationContext).tryStart(trigger)) {
+        val throttle = CompositionRoot.refreshThrottle(applicationContext)
+        val requestedAtMillis = inputData.getLong(REQUESTED_AT_KEY, NOT_REQUESTED)
+        if (requestedAtMillis != NOT_REQUESTED && throttle.isAnswered(Instant.ofEpochMilli(requestedAtMillis))) {
+            Log.i(LOG_TAG, "event=weather_refresh outcome=already_answered trigger=$trigger")
+            return Result.success()
+        }
+        if (!throttle.tryStart(trigger)) {
             Log.i(LOG_TAG, "event=weather_refresh outcome=throttled trigger=$trigger")
             history.recordEvent(DiagnosticEvent(Instant.now(), "throttled", "trigger=$trigger"))
             return Result.success()
@@ -86,6 +96,9 @@ class WeatherRefreshWorker(
         internal const val PERIODIC_WORK_NAME = "weather_refresh_periodic"
         private const val TRIGGER_KEY = "trigger"
         private const val RETRIES_KEY = "retries"
+        private const val REQUESTED_AT_KEY = "requested_at_epoch_millis"
+        private const val NOT_REQUESTED = -1L
+        private val refreshLock = Any()
 
         /**
          * Schedules the 30 minute refresh (CWD7) with no network constraint: offline, the
@@ -127,17 +140,28 @@ class WeatherRefreshWorker(
                 ?.takeIf { millis -> millis in 1 until Long.MAX_VALUE }
                 ?.let { millis -> Instant.ofEpochMilli(millis) }
 
-        /** Queues one refresh; a request already queued is kept, so repeated triggers do not pile up. */
+        /**
+         * Queues one refresh. One the user asked for waits behind any already queued or running,
+         * which may have started with the old settings (specification 8.5); by its turn a later
+         * one may have answered it. An automatic one is dropped when another is there already.
+         */
         fun refreshNow(
             context: Context,
             trigger: RefreshTrigger,
         ) {
+            val isRequested = trigger == RefreshTrigger.USER_REQUESTED
             val request =
                 OneTimeWorkRequest
                     .Builder(WeatherRefreshWorker::class.java)
-                    .setInputData(Data.Builder().putString(TRIGGER_KEY, trigger.name).build())
-                    .build()
-            WorkManager.getInstance(context).enqueueUniqueWork(REFRESH_NOW_WORK_NAME, ExistingWorkPolicy.KEEP, request)
+                    .setInputData(
+                        Data
+                            .Builder()
+                            .putString(TRIGGER_KEY, trigger.name)
+                            .putLong(REQUESTED_AT_KEY, if (isRequested) System.currentTimeMillis() else NOT_REQUESTED)
+                            .build(),
+                    ).build()
+            val whenAnotherIsQueued = if (isRequested) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.KEEP
+            WorkManager.getInstance(context).enqueueUniqueWork(REFRESH_NOW_WORK_NAME, whenAnotherIsQueued, request)
         }
     }
 }

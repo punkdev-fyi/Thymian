@@ -55,6 +55,29 @@ class RefreshThrottleTest {
     }
 
     @Test
+    fun `a request is answered only by a refresh that started after it`() {
+        val beforeTheRefresh = now.minusMillis(1)
+        throttle.tryStart(RefreshTrigger.USER_REQUESTED)
+        val sameMoment = now
+        now = now.plusSeconds(5)
+
+        assertEquals(true, throttle.isAnswered(requestedAt = beforeTheRefresh))
+        // It may have read the settings before they were saved, so the request still runs.
+        assertEquals(false, throttle.isAnswered(requestedAt = sameMoment))
+        assertEquals(false, throttle.isAnswered(requestedAt = now))
+    }
+
+    @Test
+    fun `no refresh so far or one in the future answers nothing`() {
+        assertEquals(false, throttle.isAnswered(requestedAt = now))
+
+        throttle.tryStart(RefreshTrigger.USER_REQUESTED)
+        now = now.minus(Duration.ofHours(5))
+
+        assertEquals(false, throttle.isAnswered(requestedAt = now))
+    }
+
+    @Test
     fun `the gap is well inside the free tier and the 30 minute schedule`() {
         // A loop at this gap makes 144 calls a day, against Open-Meteo's 10,000 (Plan record 8.3).
         assertEquals(Duration.ofMinutes(10), RefreshThrottle.MINIMUM_AUTOMATIC_GAP)

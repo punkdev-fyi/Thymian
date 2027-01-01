@@ -516,7 +516,7 @@ appeared and no failure was recorded.
 
 **MUST** refresh once when settings are saved, after a reboot and after an app update.
 
-**MUST** refuse an automatic refresh within 10 minutes of the last attempt, successful or not, and record the refusal. Automatic means from the schedule, a reboot or an update. A refresh from saving settings or from a touch is never refused. This protects the weather provider from a refresh loop, which happened on 22 November 2026.
+**MUST** refuse an automatic refresh within 10 minutes of the last attempt, successful or not, and record the refusal. Automatic means from the schedule, a reboot or an update. A refresh from saving settings or from a touch is never refused (8.5). This protects the weather provider from a refresh loop, which happened on 22 November 2026.
 
 **MUST NOT** start a refresh because the system asked the widget to redraw.
 
@@ -724,6 +724,16 @@ Open-Meteo until it was uninstalled.
 **MUST NOT** start a refresh while no widget is placed: no location is found and nothing is sent.
 
 **MUST**, after a reboot or an app update with no widget placed, stop any schedule left behind rather than restore it.
+
+## 8.5 Refreshes that are asked for
+
+Makes 7.4 and 7.5 exact. 1 January 2027. A refresh from a save or a touch was
+dropped when another was queued or running, so a newly saved place could show
+the old place's weather until the next scheduled refresh.
+
+**MUST** follow every save and every touch with a refresh that started after it. One refresh may answer several.
+
+**MUST** run one refresh at a time, so that an older one cannot put its weather over a newer one's.
 
 # Appendix A: Unverified values and claims
 
