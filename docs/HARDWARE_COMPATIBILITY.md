@@ -73,6 +73,8 @@ a gate was cleared. Rows recording observations by the agent say so.
 | 2027-01-01 | Emulator API 34 | Unreleased debug after 1.0.4, with the fixes of specification 8.9 to 8.15 | On device tests, 102 | Agent, instrumentation runner | All pass |
 | 2027-01-01 | Emulator API 34 | The same build | Settings preview with a 39 character place name, stale, minus 12 degrees, 12 hour clock | Agent, screenshot | Nothing overlaps or is cut |
 | 2027-01-01 | Pixel 10 Pro | The same build | On device tests, 102 | Agent, instrumentation runner | 93 pass; 9 skipped, because they need a phone with no Thymian widget of its own. An earlier run failed one test because its screen never came to the front; it passed unchanged with the phone awake |
+| 2027-01-01 | Emulator API 34 | Unreleased 1.0.5 debug | On device tests, 102 | Agent, instrumentation runner | All pass |
+| 2027-01-01 | Pixel 10 Pro | The same build, installed over 1.0.4 debug | On device tests, 102 | Agent, instrumentation runner | 93 pass; 9 skipped, because they need a phone with no Thymian widget of its own |
 
 Correction, 22 November 2026: during the CWE2 check the owner reported that no
 Thymian widget had been on the Pixel's home screen, and placed one then. The

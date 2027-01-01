@@ -7,6 +7,11 @@ tag also names the gates cleared at that commit.
 
 ## [Unreleased]
 
+## [1.0.5] - 2027-01-01
+
+Supported: Android 14 (API 34) and later. Built against API 37. It installs
+over 1.0.4.
+
 ### Fixed
 
 - Removing the last widget now stops the weather refresh. Before, the app went
