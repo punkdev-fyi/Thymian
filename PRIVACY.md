@@ -25,7 +25,8 @@ Nothing else: no account, no identifiers, no contacts, no usage data.
   fails, when the weather is tapped, when settings are saved, after a reboot and
   after an app update. Open-Meteo's own terms govern what it keeps.
 - **Open-Meteo geocoding** (geocoding-api.open-meteo.com) receives the text
-  typed into the place search.
+  typed into the place search, and the phone's language, so that place names come
+  back in it.
 - **The platform Geocoder** turns coordinates into a place name. On Android it
   is supplied by the phone's system services, typically Google's on a phone
   with Google services; Thymian does not choose or control that backend.

@@ -1510,3 +1510,27 @@ except the last, which is a correction to the specification:
 | The home screen icon's screen did not notice a widget added by hand | 8.6 |
 | A chosen app with a package name over 64 characters was forgotten | 8.7 |
 | 7.7 said leaving settings unsaved never leaves a widget, which the add button cannot meet | 8.8 |
+
+## 22. Remaining points of the specification check of 1 January 2027
+
+The check read the software at `5bead3d`. Section 21 covers its first five
+points. The rest were confirmed by reading the source, and the faults that a
+test can show were seen failing before their fix:
+
+| Finding | Now in the specification |
+|---|---|
+| A long place name could be drawn over the time. The fix's test also showed the temperature wrapping on narrow widgets in 12 hour mode | 8.9 |
+| The preview acted on touches | 8.10 |
+| Turning the phone lost unsaved choices | 8.11 |
+| The add screen mentioned a button that was not there | 8.12 |
+| A failed lookup removed the place name | 8.13 |
+| A run offline or on Wi-Fi hid the background data notice | 8.14 |
+| Touches whose app was gone, causes of refused refreshes, and three log lines were missing | 8.15 |
+| The Xiaomi was the acceptance device, and could not be tested | 8.16 |
+| 7.5 said to always refresh after a reboot or an update, and to refuse within 10 minutes | Notes in 7.5 |
+| The introduction left out Parts 7 and 8 | Corrected there |
+| `PRIVACY.md`, `NOTICE` and `docs/DEPENDENCIES.md` were out of date | Not specification matters; corrected in place |
+
+Open: the specification still applies datum version 2, while the datum is at
+version 3.1. Moving to it means reading the whole specification against the new
+version, so it is left for a decision of its own.

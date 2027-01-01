@@ -2,10 +2,8 @@ Thymian
 Copyright (c) 2026 TheScottBot
 Licensed under the MIT License; see LICENSE.
 
-This notice lists third party material shipped in the app. It grows as each
-item arrives; docs/DEPENDENCIES.md records build tools and why each is used.
-
-Shipped now
+This notice lists third party material shipped in the app or shown by it.
+docs/DEPENDENCIES.md records build tools and why each is used.
 
 Thyme app icon
   The app and widget icon redraws the clock face of Thyme
@@ -18,16 +16,21 @@ Meteocons weather icons by Bas Milius (https://github.com/basmilius/meteocons),
   Copyright (c) 2020-present Bas Milius. MIT License; the licence text is in
   third_party/meteocons/LICENSE.
 
-Arriving in later phases
-
 Weather data by Open-Meteo.com (https://open-meteo.com/), under Creative
 Commons Attribution 4.0 International
-(https://creativecommons.org/licenses/by/4.0/). Shown on the settings screen
-from CWE5 (CWD21).
+(https://creativecommons.org/licenses/by/4.0/). Credited on the settings
+screen (CWD21).
 
 Location names from GeoNames (https://www.geonames.org/) through the
-Open-Meteo geocoding API, under Creative Commons Attribution 4.0. Shown with
-the Open-Meteo credit from CWE5.
+Open-Meteo geocoding API, under Creative Commons Attribution 4.0. Credited
+beside Open-Meteo.
+
+Libraries compiled into the app, all under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0):
+  Kotlin standard library and kotlinx.serialization, by JetBrains and
+  contributors.
+  AndroidX WorkManager and the AndroidX libraries it brings, by The Android
+  Open Source Project.
 
 JetBrains Mono is not shipped: widget text uses the system sans-serif-light
 family (CWD3).

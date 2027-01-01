@@ -31,7 +31,7 @@ engineering standard.
 It applies **no Part 4 modules**: Kotlin is memory safe, so module A does not
 apply, and the repository holds one product, so module B does not apply.
 
-Beyond the datum, its subject requires what Parts 0 to 6 below state.
+Beyond the datum, its subject requires what Parts 0 to 8 below state.
 
 **MUST** read ENGINEERING_DATUM.md in full before reading the rest of this document.
 
@@ -204,9 +204,9 @@ Appendix B describes the reference in more detail.
 
 **MUST** set targetSdk to the newest stable API level supported by the current stable Android Gradle Plugin, confirmed in CWP1.
 
-**MUST** work correctly on both devices.
+**MUST** work correctly on both devices. (How this is shown on the Xiaomi: 8.16.)
 
-**MUST** treat the Xiaomi as the acceptance device. A behaviour that passes on the Pixel and fails on the Xiaomi is a failure.
+**MUST** treat the Xiaomi as the acceptance device. A behaviour that passes on the Pixel and fails on the Xiaomi is a failure. (Since 22 November 2026 its evidence is real use, 8.16.)
 
 **GUIDANCE:** do day-to-day development on the Pixel. Launcher behaviour, transparency, fonts in widgets and background work all differ between the two, so a Pixel pass is evidence, never proof.
 
@@ -316,7 +316,7 @@ Record screenshots from both devices. The outcome feeds CWD3. If the XML font fa
 
 Each phase lists Work, Excluded, Assumptions to verify, Tests first, and Done when. A phase is not started until the previous one is done.
 
-**MUST** run every phase's Done-when check on both target devices and record the result for each. A phase is done only when both pass.
+**MUST** run every phase's Done-when check on both target devices and record the result for each. A phase is done only when both pass. (Replaced for the Xiaomi by 8.16.)
 
 ## CWE1. Project skeleton, build and CI
 
@@ -400,7 +400,7 @@ Each phase lists Work, Excluded, Assumptions to verify, Tests first, and Done wh
 
 ## CWV2. Device gates
 
-Run the full checklist on the Xiaomi 11T Pro. Run items 1 to 6, 9, 10 and 11 on the Pixel 10 Pro. Items 7, 8 and 12 are about background survival, which only counts on the Xiaomi; record Pixel results too as a comparison.
+Run the full checklist on the Xiaomi 11T Pro. (Replaced by 8.16: run it on the emulator with API 34, and take the Xiaomi from real use.) Run items 1 to 6, 9, 10 and 11 on the Pixel 10 Pro. Items 7, 8 and 12 are about background survival, which only counts on the Xiaomi; record Pixel results too as a comparison.
 
 1. Widget added from the picker, settings screen opens, defaults are fully transparent.
 2. Transparency correct over a light, a dark and a busy wallpaper; text legible on all three with the fixed shadow.
@@ -514,7 +514,7 @@ appeared and no failure was recorded.
 
 **MUST** bring a schedule stored by an older version into line with the current rules, without shifting its timing. Added in 1.0.4: a phone kept a network requirement from an earlier build, and so never refreshed on mobile data.
 
-**MUST** refresh once when settings are saved, after a reboot and after an app update.
+**MUST** refresh once when settings are saved, after a reboot and after an app update. (After a reboot or an app update, only when the last attempt was 10 or more minutes ago, as the next rule says.)
 
 **MUST** refuse an automatic refresh within 10 minutes of the last attempt, successful or not, and record the refusal. Automatic means from the schedule, a reboot or an update. A refresh from saving settings or from a touch is never refused (8.5). This protects the weather provider from a refresh loop, which happened on 22 November 2026.
 
@@ -828,6 +828,18 @@ Makes 7.2, 7.6 and 7.10 exact. 1 January 2027.
 **MUST** write a log line when the phone refuses a location request, and when finding a place name takes longer than 10 seconds.
 
 **MUST** count unknown fields in place search replies in the log, as for the forecast.
+
+## 8.16 Accepting a change for the Xiaomi
+
+Replaces the Xiaomi half of the checks in 1.5, Part 4 and Part 5, and agrees with 7.6.
+1 January 2027, recording what has held since 22 November 2026 (CWD30): the
+Xiaomi cannot be tested before a release.
+
+**MUST** run the on device checks on the Pixel and on an emulator with the Xiaomi's Android version, API 34, before a release.
+
+**MUST** treat the Xiaomi as the phone Thymian is for. A fault reported from it is a fault in Thymian, whatever the other devices show.
+
+**MUST** record what real use on it shows in `docs/FIELD_NOTES.md`, and **MUST NOT** state that something works on it without a report from it.
 
 # Appendix A: Unverified values and claims
 

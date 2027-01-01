@@ -7,8 +7,8 @@ or, for CI actions, by commit hash in `.github/workflows/ci.yml`. Read on
 
 ## Shipped in the app
 
-Nothing third party is compiled into the app yet beyond the Kotlin standard
-library, which AGP's built in Kotlin adds.
+Three third party libraries are compiled into the app. AGP's built in Kotlin adds
+the first.
 
 | Component | Version | Licence | Why the platform is not enough |
 |---|---|---|---|
