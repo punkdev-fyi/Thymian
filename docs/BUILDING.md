@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- JDK 17 or later to run Gradle. Development uses the JetBrains runtime 25
+- JDK 24 or later, which ktlint needs; continuous integration uses 25. Development uses the JetBrains runtime 25
   bundled with Android Studio, with `JAVA_HOME` pointing at it.
 - The Android SDK with platform 37 and build tools 36.0.0, with `ANDROID_HOME`
   set. Gradle itself comes from the wrapper in this repository.
@@ -13,11 +13,11 @@
 From the repository root:
 
 ```bash
-./gradlew check assembleDebug
+./build.sh
 ```
 
-That runs every unit test, Android lint and ktlint with warnings as errors,
-and the typography check, then builds
+That checks the scripts, runs every unit test, Android lint and ktlint with
+warnings as errors, and the typography check, then builds
 `app/build/outputs/apk/debug/app-debug.apk`. [TESTING.md](../TESTING.md) lists
 each suite on its own.
 
@@ -26,6 +26,32 @@ To fix formatting that ktlint reports:
 ```bash
 ./gradlew ktlintFormat
 ```
+
+## Git hooks
+
+Turn them on once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+They run `build.sh` before each commit and push. They also want commit messages
+written as `type(scope): summary` with a short body, refuse attribution lines,
+and push only `main` and tags.
+
+## With mise
+
+[mise](https://mise.jdx.dev) is optional. It fetches the right Java and gives each job
+one command. Install it with `brew install mise`, then run `mise trust` here once.
+
+| Command | What it does |
+|---|---|
+| `mise run check` | Every check, then the debug app |
+| `mise run hooks` | Turns on the git hooks |
+| `mise run release:build` | Builds and checks the signed app, publishing nothing |
+
+Each task only calls a script. Gradle stays with its wrapper, and the Android SDK with
+Android Studio.
 
 ## Install a debug build over USB
 
@@ -100,3 +126,12 @@ download, which releases serve directly.
 | `config/` | The typography check's explicit exclusion list |
 | `scripts/` | `release.sh`, which builds, signs and publishes a release, and the checks of it and of the repository that `build.sh` runs |
 | `docs/` | Specification, Plan record and evidence, and the project records |
+
+## Project records
+
+- [Testing](../TESTING.md)
+- [Plan stage evaluation and decisions](evaluation/ACTUAL_CONTRACT_EVALUATION.md)
+- [Dependencies](DEPENDENCIES.md)
+- [Implementation deviations](IMPLEMENTATION_DEVIATIONS.md)
+- [Hardware compatibility](HARDWARE_COMPATIBILITY.md)
+- [Field notes](FIELD_NOTES.md)

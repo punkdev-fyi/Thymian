@@ -8,9 +8,8 @@ transparency away. Customisable, with weather from Open-Meteo.
 
 ## Install
 
-Thymian is not on the Play Store. It is installed by downloading the APK from
-GitHub and opening it on the phone, which Android calls sideloading. It needs
-Android 14 or later.
+Thymian needs Android 14 or later. It is not on the Play Store: you download the
+APK from GitHub and open it on the phone, which Android calls sideloading.
 
 ### Download and install
 
@@ -34,14 +33,10 @@ Android 14 or later.
 4. Change the look if you like, then tap Save. The weather appears within a
    minute.
 
-Tap the clock to open your alarms, or the clock app if the phone won't open
-the alarm list, and tap the weather to refresh it. In the widget's settings,
-the clock can open an app of your choice instead, and the weather can open one
-as well as refreshing. If the settings say Thymian isn't allowed to use mobile
-data in the background, tap Allow background data, or the weather only updates
-on Wi-Fi. The
-Thymian icon in the app list opens the widget's settings, or offers to add the
-widget if none is placed.
+Tap the time for your alarms, and the weather to refresh it. In the widget's
+settings, each side can open an app you choose. To get back to the settings, tap
+the Thymian icon in the app list. If you see Allow background data there, tap it,
+or the weather only updates on Wi-Fi.
 
 ### On a Xiaomi, Redmi or POCO phone
 
@@ -66,7 +61,7 @@ Open the widget's settings, tap Show diagnostics, then Copy diagnostics, and
 paste the text into a message. It says what the app tried and what failed, and
 contains no location or weather details.
 
-## Build
+## Working on it
 
 This runs every check and builds the debug app:
 
@@ -74,43 +69,23 @@ This runs every check and builds the debug app:
 ./build.sh
 ```
 
-Turn the git hooks on once per clone:
+Turn the git hooks on once per clone, to run it before each commit and push:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-They run `build.sh` before each commit and push. They also want commit messages
-written as `type(scope): summary` with a short body, refuse attribution lines,
-and push only `main` and tags.
+With [mise](https://mise.jdx.dev), which is optional, `mise run check` and
+`mise run hooks` do the same, and `mise run release:build` makes a signed app.
+[Building](docs/BUILDING.md) has the rest.
 
-### With mise
+## More
 
-[mise](https://mise.jdx.dev) is optional. It fetches the right Java and gives each job
-one command. Install it with `brew install mise`, then run `mise trust` here once.
-
-| Command | What it does |
-|---|---|
-| `mise run check` | Every check, then the debug app |
-| `mise run hooks` | Turns on the git hooks |
-| `mise run release:build` | Builds and checks the signed app, publishing nothing |
-
-Each task only calls a script. Gradle stays with its wrapper, and the Android SDK with
-Android Studio.
-
-## Documents
-
-- [Building, installing over USB and releasing](docs/BUILDING.md)
-- [Testing](TESTING.md)
-- [Specification](docs/SPECIFICATION.md)
-- [Plan stage evaluation and decisions](docs/evaluation/ACTUAL_CONTRACT_EVALUATION.md)
-- [Changelog](CHANGELOG.md)
-- [Dependencies](docs/DEPENDENCIES.md)
-- [Implementation deviations](docs/IMPLEMENTATION_DEVIATIONS.md)
-- [Hardware compatibility](docs/HARDWARE_COMPATIBILITY.md)
-- [Field notes](docs/FIELD_NOTES.md)
-- [Privacy](PRIVACY.md)
+- [What has changed](CHANGELOG.md)
+- [Privacy](PRIVACY.md): what is sent, and to whom
 - [Security](SECURITY.md)
+- [Specification](docs/SPECIFICATION.md): exactly what Thymian does
+- [Building, testing and releasing](docs/BUILDING.md)
 
 ## Licence
 

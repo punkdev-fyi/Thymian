@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks the message git is about to record. The README lists the rules.
+# Checks the message git is about to record. docs/BUILDING.md lists the rules.
 set -eu
 hooks=$(git rev-parse --show-toplevel)/.githooks
 # Drop what git will strip: everything from the scissors line, then comments.
