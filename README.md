@@ -15,7 +15,7 @@ Android 14 or later.
 ### Download and install
 
 1. On the phone, open
-   [the latest release](https://github.com/TheScottBot/Thymian/releases/latest)
+   [the latest release](https://github.com/punkdev-fyi/Thymian/releases/latest)
    and download the file named `thymian-` followed by the version and `.apk`.
 2. Open the downloaded file, from the notification or the Downloads app.
 3. Android asks whether to allow installing apps from that browser or file

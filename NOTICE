@@ -9,7 +9,7 @@ Shipped now
 
 Thyme app icon
   The app and widget icon redraws the clock face of Thyme
-  (https://github.com/TheScottBot/Thyme, internal/render/appicon.go and
+  (https://github.com/punkdev-fyi/Thyme, internal/render/appicon.go and
   internal/theme/theme.go) as an Android vector drawable.
   Copyright (c) 2026 TheScottBot. MIT License.
 

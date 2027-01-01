@@ -7,7 +7,7 @@ A specification for handoff to a coding agent.
 | Project name | Thymian |
 | App display name | Thymian |
 | Application ID | fyi.punkdev.thymian |
-| Repository | https://github.com/TheScottBot/Thymian |
+| Repository | https://github.com/punkdev-fyi/Thymian |
 | Licence | MIT |
 
 Revision of 22 November 2026, applying the Plan stage decisions CWD3, CWD14,
@@ -172,7 +172,7 @@ Appendix B describes the reference in more detail.
 
 ### App icon
 
-**MUST** use the Thyme app icon (https://github.com/TheScottBot/Thyme) as the app and widget icon (CWD33).
+**MUST** use the Thyme app icon (https://github.com/punkdev-fyi/Thyme) as the app and widget icon (CWD33).
 
 ## 1.4 Non-functional requirements
 
