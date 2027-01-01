@@ -1,3 +1,5 @@
+![Thymian: The see-through clock and weather widget an update took away](docs/banner.svg)
+
 # Thymian
 
 A transparent clock and weather home screen widget for Android, styled after
