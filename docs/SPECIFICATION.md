@@ -376,7 +376,7 @@ Each phase lists Work, Excluded, Assumptions to verify, Tests first, and Done wh
 
 ## CWE6. Refresh, resilience and diagnostics
 
-**Work:** 30 minute periodic refresh with a network constraint and backoff (the network constraint was removed on 22 November 2026, see 7.5); tap-to-refresh on the weather area; alarm screen on the clock area; refresh after boot and after app update; the stale indicator; the HyperOS guidance screen, shown on Xiaomi devices only; the diagnostics section; structured logging for every refresh outcome.
+**Work:** 30 minute periodic refresh with a network constraint and backoff (the network constraint was removed on 22 November 2026, see 7.5; the backoff is made exact by 8.3); tap-to-refresh on the weather area; alarm screen on the clock area; refresh after boot and after app update; the stale indicator; the HyperOS guidance screen, shown on Xiaomi devices only; the diagnostics section; structured logging for every refresh outcome.
 
 **Excluded:** new visual features.
 
@@ -701,6 +701,17 @@ was never available there.
 **MUST** forget it when location permission is found refused altogether.
 
 **MUST** show it in diagnostics as its own source, and never the location itself.
+
+## 8.3 Retry after a failed refresh
+
+Makes the backoff in CWE6 exact, and extends 7.5. 1 January 2027. A failed
+refresh waited for the next scheduled one, 30 minutes later.
+
+**MUST** try a failed scheduled refresh once more, 10 minutes after it failed, then return to the 30 minute schedule whether or not the retry worked.
+
+**MUST NOT** retry when location permission is refused, because trying again cannot change that.
+
+**MUST NOT** retry any other refresh, such as one from a touch. A retry waiting its turn would hold back the next touch.
 
 # Appendix A: Unverified values and claims
 

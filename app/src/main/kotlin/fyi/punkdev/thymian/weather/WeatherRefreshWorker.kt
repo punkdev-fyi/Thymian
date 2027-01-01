@@ -2,6 +2,7 @@ package fyi.punkdev.thymian.weather
 
 import android.content.Context
 import android.util.Log
+import androidx.work.BackoffPolicy
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -14,6 +15,7 @@ import fyi.punkdev.thymian.composition.CompositionRoot
 import fyi.punkdev.thymian.domain.RefreshPolicy
 import fyi.punkdev.thymian.domain.diagnostics.DiagnosticEvent
 import fyi.punkdev.thymian.domain.weather.RefreshOutcome
+import fyi.punkdev.thymian.domain.weather.RefreshRetryPolicy
 import fyi.punkdev.thymian.domain.weather.RefreshTrigger
 import fyi.punkdev.thymian.widget.WidgetUpdater
 import java.time.Instant
@@ -48,6 +50,12 @@ class WeatherRefreshWorker(
         Log.i(LOG_TAG, "event=weather_refresh trigger=$trigger ${describe(outcome)}")
         history.record(Instant.now(), outcome)
         WidgetUpdater.renderAll(applicationContext, reason = "weather_refresh")
+        // Only the schedule retries: a one off refresh waiting to retry would hold its place in the queue,
+        // and a touch on the weather would then be dropped until it ran.
+        if (inputData.getBoolean(RETRIES_KEY, false) && RefreshRetryPolicy.shouldRetry(outcome, retriesSoFar = runAttemptCount)) {
+            Log.i(LOG_TAG, "event=weather_refresh_retry_scheduled minutes=${RefreshRetryPolicy.RETRY_DELAY.toMinutes()}")
+            return Result.retry()
+        }
         return Result.success()
     }
 
@@ -72,6 +80,7 @@ class WeatherRefreshWorker(
         private const val REFRESH_NOW_WORK_NAME = "weather_refresh_now"
         internal const val PERIODIC_WORK_NAME = "weather_refresh_periodic"
         private const val TRIGGER_KEY = "trigger"
+        private const val RETRIES_KEY = "retries"
 
         /**
          * Schedules the 30 minute refresh (CWD7) with no network constraint: offline, the
@@ -84,7 +93,13 @@ class WeatherRefreshWorker(
             val request =
                 PeriodicWorkRequest
                     .Builder(WeatherRefreshWorker::class.java, RefreshPolicy.REFRESH_INTERVAL.toMinutes(), TimeUnit.MINUTES)
-                    .setInputData(Data.Builder().putString(TRIGGER_KEY, RefreshTrigger.AUTOMATIC.name).build())
+                    .setInputData(
+                        Data
+                            .Builder()
+                            .putString(TRIGGER_KEY, RefreshTrigger.AUTOMATIC.name)
+                            .putBoolean(RETRIES_KEY, true)
+                            .build(),
+                    ).setBackoffCriteria(BackoffPolicy.LINEAR, RefreshRetryPolicy.RETRY_DELAY.toMinutes(), TimeUnit.MINUTES)
                     .build()
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(PERIODIC_WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
         }

@@ -15,6 +15,8 @@ tag also names the gates cleared at that commit.
 - Without Allow all the time, the weather now keeps refreshing in the
   background for the last location the phone gave. Before, the phone gave no
   location there and the refresh failed.
+- A scheduled refresh that fails is tried once more after 10 minutes, rather
+  than waiting 30 minutes for the next one.
 
 ## [1.0.4] - 2026-11-24
 

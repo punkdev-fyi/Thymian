@@ -1493,4 +1493,5 @@ Each was found by reading and has not been reproduced on a phone:
 4. **No backoff.** CWE6 asks for the periodic refresh to have backoff. A failed
    refresh is never retried early; the next attempt is the next scheduled one.
    No decision or deviation covers this. Either add a retry, or decide that the
-   30 minute schedule is enough and amend the specification.
+   30 minute schedule is enough and amend the specification. (Fixed 1 January
+   2027, specification 8.3: one retry after 10 minutes.)
